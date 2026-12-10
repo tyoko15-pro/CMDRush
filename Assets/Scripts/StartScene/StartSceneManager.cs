@@ -20,14 +20,19 @@ public class StartSceneManager : MonoBehaviour
     // ÉÅÉCÉìÉÅÉjÉÖÅ[
     GameObject mainMenu;
     Image selectMainImage;
-    public int selectMainNumber = 1;
+    [HideInInspector] public int selectMainNumber = 1;
 
     GameObject registerMenu;
     GameObject rankingMenu;
     GameObject gameMenu;
 
-    TextMeshProUGUI gameMasterText;
 
+    TextMeshProUGUI gameMasterText;
+    Image selectModeImage;
+    Image selectGameImage;
+    [HideInInspector] public int selectModeNumber = 0;
+    [HideInInspector] public int selectGameNumber = 0;
+    Image[] inputImages = new Image[2];
     void Awake()
     {
         Instance = this;
@@ -51,6 +56,7 @@ public class StartSceneManager : MonoBehaviour
             case StartSceneState.Ranking:
                 break;
             case StartSceneState.Game:
+                GameMenuControl();
                 break;
         }
     }
@@ -62,7 +68,12 @@ public class StartSceneManager : MonoBehaviour
         registerMenu = ui.transform.GetChild(2).gameObject;
         rankingMenu = ui.transform.GetChild(3).gameObject;
         gameMenu = ui.transform.GetChild(4).gameObject;
+        selectModeImage = gameMenu.transform.GetChild(0).GetChild(1).GetComponent<Image>();
+        selectGameImage = gameMenu.transform.GetChild(3).GetChild(3).GetComponent<Image>();
+        for (int i = 0; i < inputImages.Length; i++) inputImages[i] = gameMenu.transform.GetChild(i + 1).GetChild(2).GetComponent<Image>();
         gameMasterText = ui.transform.GetChild(5).GetComponent<TextMeshProUGUI>();
+
+        gameMasterText.text = $"Game Master : 1P";
     }
 
     void MainMenuControl()
@@ -84,6 +95,31 @@ public class StartSceneManager : MonoBehaviour
         }
     }
 
+    void GameMenuControl()
+    {
+        if (selectGameNumber == 0)
+        {
+            RectTransform rect = selectGameImage.GetComponent<RectTransform>();
+            rect.anchoredPosition = new Vector2(-410, rect.anchoredPosition.y);
+        }
+        else if (selectGameNumber == 1)
+        {
+            RectTransform rect = selectGameImage.GetComponent<RectTransform>();
+            rect.anchoredPosition = new Vector2(40, rect.anchoredPosition.y);
+        }
+
+        if (selectModeNumber == 0)
+        {
+            RectTransform rect = selectModeImage.GetComponent<RectTransform>();
+            rect.anchoredPosition = new Vector2(rect.anchoredPosition.x, -25);
+        }
+        else if (selectModeNumber == 1)
+        {
+            RectTransform rect = selectModeImage.GetComponent<RectTransform>();
+            rect.anchoredPosition = new Vector2(rect.anchoredPosition.x, -85);
+        }
+    }
+
     public void MainMenuEnter()
     {
         if (selectMainNumber == 0)
@@ -99,10 +135,31 @@ public class StartSceneManager : MonoBehaviour
             ChangeMenu(StartSceneState.Ranking);
         }
     }
-    
-    void ChangeMenu(StartSceneState state)
+
+    public void GameMenuEnter()
     {
-        switch (state)
+        if (selectModeNumber == 0)
+        {
+            // Match
+        }
+        else if (selectModeNumber == 1)
+        {
+            // Practice
+        }
+
+        if (selectGameNumber == 0)
+        {
+            // 1P
+        }
+        else if (selectGameNumber == 1)
+        {
+            // 2P
+        }
+    }
+    
+    public void ChangeMenu(StartSceneState s)
+    {
+        switch (s)
         {
             case StartSceneState.Main:
                 mainMenu.SetActive(true);
@@ -110,6 +167,7 @@ public class StartSceneManager : MonoBehaviour
                 rankingMenu.SetActive(false);
                 gameMenu.SetActive(false);
                 gameMasterText.gameObject.SetActive(true);
+                state = StartSceneState.Main;
                 break;
             case StartSceneState.Register:
                 mainMenu.SetActive(false);
@@ -117,6 +175,7 @@ public class StartSceneManager : MonoBehaviour
                 rankingMenu.SetActive(false);
                 gameMenu.SetActive(false); 
                 gameMasterText.gameObject.SetActive(false);
+                state = StartSceneState.Register;
                 break;
             case StartSceneState.Ranking:
                 mainMenu.SetActive(false);
@@ -124,6 +183,7 @@ public class StartSceneManager : MonoBehaviour
                 rankingMenu.SetActive(true);
                 gameMenu.SetActive(false);
                 gameMasterText.gameObject.SetActive(false);
+                state = StartSceneState.Ranking;
                 break;
             case StartSceneState.Game:
                 mainMenu.SetActive(false);
@@ -131,7 +191,22 @@ public class StartSceneManager : MonoBehaviour
                 rankingMenu.SetActive(false);
                 gameMenu.SetActive(true); 
                 gameMasterText.gameObject.SetActive(true);
+                state = StartSceneState.Game;
                 break;
         }
+
+        ResetMainInfo();
+        ResetGameInfo();
+    }
+
+    void ResetMainInfo()
+    {
+        selectMainNumber = 1;
+    }
+
+    void ResetGameInfo()
+    {
+        selectModeNumber = 0;
+        selectGameNumber = 0;
     }
 }

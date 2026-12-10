@@ -30,6 +30,18 @@ public class StartSceneInputManager : MonoBehaviour
 
             p2.transform.parent = transform;
         }
+
+        if (gamepads.Count == 0)
+        {
+            PlayerInput p1 = PlayerInput.Instantiate(
+            inputPrefab,
+            playerIndex: 0,
+            controlScheme: "Keyboard&Mouse", // InputActionsÇ≈ê›íËÇµÇΩÉXÉLÅ[ÉÄñº
+            pairWithDevice: Keyboard.current
+);
+
+            p1.transform.parent = transform;
+        }
     }
 
     void Update()

@@ -168,6 +168,28 @@
                     "action": "StartSceneEnter",
                     "isComposite": false,
                     "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "58a43398-a5a6-4ff6-9257-f92051b9f719",
+                    "path": "<Keyboard>/enter",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "StartSceneEnter",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "ad9ac5ae-25ec-469a-b258-d3732cf754ff",
+                    "path": "<Mouse>/leftButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "StartSceneEnter",
+                    "isComposite": false,
+                    "isPartOfComposite": false
                 }
             ]
         },

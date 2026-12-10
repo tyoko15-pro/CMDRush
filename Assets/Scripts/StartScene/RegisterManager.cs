@@ -1,4 +1,4 @@
-using JetBrains.Annotations;
+Ôªøusing JetBrains.Annotations;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -8,11 +8,16 @@ public class RegisterManager : MonoBehaviour
 {
     public static RegisterManager Instance;
 
+    [SerializeField] GameObject registerUI;
+
     TextMeshProUGUI[] nameTexts = new TextMeshProUGUI[8];
     TextMeshProUGUI limitText;
+    string playerName;
+    int limitNumber;
 
-    Vector2[,] inputVecter = new Vector2[10, 4];
+    Vector2[,] inputVector = new Vector2[10, 4];
     Image selectImage;
+    [HideInInspector] public Vector2 selectVector;
 
     private void Awake()
     {
@@ -26,37 +31,104 @@ public class RegisterManager : MonoBehaviour
 
     void Update()
     {
-        
+        SelectImageControl();
     }
 
     void Init()
     {
-        // éÊìæ
+        // ÂèñÂæó
         for (int i = 0; i < nameTexts.Length; i++)
         {
-            nameTexts[i] = transform.GetChild(4).GetChild(i).GetComponent<TextMeshProUGUI>();
+            nameTexts[i] = registerUI.transform.GetChild(4).GetChild(i).GetComponent<TextMeshProUGUI>();
         }
-        limitText = transform.GetChild(3).GetComponent<TextMeshProUGUI>();
-        // èc93.75 ècïù112.5
-        // â°-675  â°ïù133.75
+        limitText = registerUI.transform.GetChild(3).GetComponent<TextMeshProUGUI>();
+        // Á∏¶93.75 Á∏¶ÂπÖ112.5
+        // Ê®™-675  Ê®™ÂπÖ133.75
         for (int y = 0; y < 4; y++)
         {
             float row = 93.75f - 112.5f * y;
             for (int x = 0; x < 10; x++)
             {
-                float col = -675f +133.75f * x;
-                inputVecter[x, y] = new Vector2(col, row);
+                float col = -675f +135f * x;
+                inputVector[x, y] = new Vector2(col, row);
             }
         }
-        selectImage = transform.GetChild(10).GetComponent<Image>();
+        selectImage = registerUI.transform.GetChild(11).GetComponent<Image>();
 
-        // TextÇèâä˙âª        
+        // Text„ÇíÂàùÊúüÂåñ        
+        InfoReset();
+    }
+
+    void SelectImageControl()
+    {
+        if(selectVector.y != 4) selectImage.rectTransform.localPosition = inputVector[(int)selectVector.x, (int)selectVector.y];
+        else
+        {
+            if (selectVector.x == 0) selectImage.rectTransform.localPosition = new Vector2(-575f, -400f);
+            else if (selectVector.x == 1) selectImage.rectTransform.localPosition = new Vector2(-175f, -400f);
+            else if (selectVector.x == 2) selectImage.rectTransform.localPosition = new Vector2(225f, -400f);
+        }
+    }
+
+    private readonly string[] keyRows = new string[]
+    {
+        "ABCDEFGHIJ", // y = 0
+        "KLMNOPQRST", // y = 1
+        "UVWXYZ-~!?", // y = 2ÔºàZ„ÅÆ„ÅÇ„Å®„Å´Ë®òÂè∑„ÇíÈÖçÁΩÆ„Åô„Çã‰æãÔºâ
+        "0123456789"  // y = 3Ôºàx=0„Äú8„Åå1„Äú9„ÄÅx=9„Åå0Ôºâ
+    };
+
+    public void Enter()
+    {
+        if (selectVector.y != 4)
+        {
+            int x = Mathf.RoundToInt(selectVector.x);
+            int y = Mathf.RoundToInt(selectVector.y);
+
+            if (y >= 0 && y < keyRows.Length && x >= 0 && x < keyRows[y].Length && limitNumber < 8)
+            {
+                char selectedChar = keyRows[y][x];
+                playerName += selectedChar;
+                nameTexts[limitNumber].text = $"{selectedChar}";
+                limitNumber++;
+                limitText.text = $"{limitNumber}/8";
+            }
+        }
+        else
+        {
+            if (selectVector.x == 0)
+            {
+                if (!string.IsNullOrEmpty(playerName))
+                {
+                    playerName = playerName.Substring(0, playerName.Length - 1);
+                    nameTexts[limitNumber - 1].text = $"";
+                    limitNumber--;
+                    limitText.text = $"{limitNumber}/8";
+                }
+            }
+            else if (selectVector.x == 1)
+            {
+                InfoReset();
+                StartSceneManager.Instance.ChangeMenu(StartSceneState.Main);
+            }
+            else if (selectVector.x == 2)
+            {
+                //StartSceneManager.Instance.ChangeMenu(StartSceneState.Main);
+            }
+        }
+    }
+
+    void InfoReset()
+    {
         for (int i = 0; i < nameTexts.Length; i++)
         {
             nameTexts[i].text = $"";
         }
         limitText.text = $"0/8";
 
-        selectImage.rectTransform.localPosition = inputVecter[0, 0];
+        selectVector = Vector2.zero;
+        selectImage.rectTransform.localPosition = inputVector[0, 0];
+        playerName = null;
+        limitNumber = 0;
     }
 }
