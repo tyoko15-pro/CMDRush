@@ -1,0 +1,1188 @@
+{
+    "players": [
+        {
+            "playerID": 1,
+            "name": "Kawanami"
+        },
+        {
+            "playerID": 2,
+            "name": "Shimada"
+        },
+        {
+            "playerID": 3,
+            "name": "Deguti"
+        },
+        {
+            "playerID": 4,
+            "name": "Shirasak"
+        },
+        {
+            "playerID": 5,
+            "name": "Guen"
+        }
+    ],
+    "records": [
+        {
+            "recordID": 101,
+            "playerID": 1,
+            "playDate": 202611191506
+        },
+        {
+            "recordID": 201,
+            "playerID": 2,
+            "playDate": 202611191506
+        },
+        {
+            "recordID": 102,
+            "playerID": 1,
+            "playDate": 202611191507
+        },
+        {
+            "recordID": 202,
+            "playerID": 2,
+            "playDate": 202611191507
+        },
+        {
+            "recordID": 103,
+            "playerID": 1,
+            "playDate": 202611191509
+        },
+        {
+            "recordID": 203,
+            "playerID": 2,
+            "playDate": 202611191509
+        },
+        {
+            "recordID": 104,
+            "playerID": 1,
+            "playDate": 202611191511
+        },
+        {
+            "recordID": 204,
+            "playerID": 2,
+            "playDate": 202611191511
+        },
+        {
+            "recordID": 105,
+            "playerID": 1,
+            "playDate": 202611191513
+        },
+        {
+            "recordID": 205,
+            "playerID": 2,
+            "playDate": 202611191513
+        },
+        {
+            "recordID": 301,
+            "playerID": 3,
+            "playDate": 202611191517
+        },
+        {
+            "recordID": 206,
+            "playerID": 2,
+            "playDate": 202611191517
+        },
+        {
+            "recordID": 302,
+            "playerID": 3,
+            "playDate": 202611191518
+        },
+        {
+            "recordID": 207,
+            "playerID": 2,
+            "playDate": 202611191518
+        },
+        {
+            "recordID": 303,
+            "playerID": 3,
+            "playDate": 202611191525
+        },
+        {
+            "recordID": 208,
+            "playerID": 2,
+            "playDate": 202611191525
+        },
+        {
+            "recordID": 304,
+            "playerID": 3,
+            "playDate": 202611191527
+        },
+        {
+            "recordID": 209,
+            "playerID": 2,
+            "playDate": 202611191527
+        },
+        {
+            "recordID": 305,
+            "playerID": 3,
+            "playDate": 202611191529
+        },
+        {
+            "recordID": 210,
+            "playerID": 2,
+            "playDate": 202611191529
+        },
+        {
+            "recordID": 306,
+            "playerID": 3,
+            "playDate": 202611191531
+        },
+        {
+            "recordID": 211,
+            "playerID": 2,
+            "playDate": 202611191531
+        },
+        {
+            "recordID": 307,
+            "playerID": 3,
+            "playDate": 202611191532
+        },
+        {
+            "recordID": 212,
+            "playerID": 2,
+            "playDate": 202611191532
+        },
+        {
+            "recordID": 308,
+            "playerID": 3,
+            "playDate": 202611191538
+        },
+        {
+            "recordID": 213,
+            "playerID": 2,
+            "playDate": 202611191538
+        },
+        {
+            "recordID": 309,
+            "playerID": 3,
+            "playDate": 202611191540
+        },
+        {
+            "recordID": 214,
+            "playerID": 2,
+            "playDate": 202611191540
+        },
+        {
+            "recordID": 310,
+            "playerID": 3,
+            "playDate": 202611191543
+        },
+        {
+            "recordID": 215,
+            "playerID": 2,
+            "playDate": 202611191543
+        },
+        {
+            "recordID": 311,
+            "playerID": 3,
+            "playDate": 202611191544
+        },
+        {
+            "recordID": 216,
+            "playerID": 2,
+            "playDate": 202611191544
+        },
+        {
+            "recordID": 312,
+            "playerID": 3,
+            "playDate": 202611191547
+        },
+        {
+            "recordID": 217,
+            "playerID": 2,
+            "playDate": 202611191547
+        },
+        {
+            "recordID": 313,
+            "playerID": 3,
+            "playDate": 202611191550
+        },
+        {
+            "recordID": 218,
+            "playerID": 2,
+            "playDate": 202611191550
+        },
+        {
+            "recordID": 314,
+            "playerID": 3,
+            "playDate": 202611191552
+        },
+        {
+            "recordID": 219,
+            "playerID": 2,
+            "playDate": 202611191552
+        },
+        {
+            "recordID": 315,
+            "playerID": 3,
+            "playDate": 202611212137
+        },
+        {
+            "recordID": 220,
+            "playerID": 2,
+            "playDate": 202611212137
+        },
+        {
+            "recordID": 316,
+            "playerID": 3,
+            "playDate": 202611261428
+        },
+        {
+            "recordID": 221,
+            "playerID": 2,
+            "playDate": 202611261428
+        },
+        {
+            "recordID": 317,
+            "playerID": 3,
+            "playDate": 202611261436
+        },
+        {
+            "recordID": 222,
+            "playerID": 2,
+            "playDate": 202611261436
+        },
+        {
+            "recordID": 318,
+            "playerID": 3,
+            "playDate": 202611261438
+        },
+        {
+            "recordID": 223,
+            "playerID": 2,
+            "playDate": 202611261438
+        },
+        {
+            "recordID": 319,
+            "playerID": 3,
+            "playDate": 202611261450
+        },
+        {
+            "recordID": 224,
+            "playerID": 2,
+            "playDate": 202611261450
+        },
+        {
+            "recordID": 320,
+            "playerID": 3,
+            "playDate": 202611261451
+        },
+        {
+            "recordID": 225,
+            "playerID": 2,
+            "playDate": 202611261451
+        },
+        {
+            "recordID": 321,
+            "playerID": 3,
+            "playDate": 202611261505
+        },
+        {
+            "recordID": 226,
+            "playerID": 2,
+            "playDate": 202611261505
+        },
+        {
+            "recordID": 322,
+            "playerID": 3,
+            "playDate": 202611261508
+        },
+        {
+            "recordID": 227,
+            "playerID": 2,
+            "playDate": 202611261508
+        },
+        {
+            "recordID": 401,
+            "playerID": 4,
+            "playDate": 202612031338
+        },
+        {
+            "recordID": 228,
+            "playerID": 2,
+            "playDate": 202612031338
+        },
+        {
+            "recordID": 402,
+            "playerID": 4,
+            "playDate": 202612031340
+        },
+        {
+            "recordID": 229,
+            "playerID": 2,
+            "playDate": 202612031340
+        },
+        {
+            "recordID": 403,
+            "playerID": 4,
+            "playDate": 202612031341
+        },
+        {
+            "recordID": 230,
+            "playerID": 2,
+            "playDate": 202612031341
+        },
+        {
+            "recordID": 404,
+            "playerID": 4,
+            "playDate": 202612031343
+        },
+        {
+            "recordID": 231,
+            "playerID": 2,
+            "playDate": 202612031343
+        },
+        {
+            "recordID": 405,
+            "playerID": 4,
+            "playDate": 202612031344
+        },
+        {
+            "recordID": 232,
+            "playerID": 2,
+            "playDate": 202612031344
+        },
+        {
+            "recordID": 406,
+            "playerID": 4,
+            "playDate": 202612031346
+        },
+        {
+            "recordID": 233,
+            "playerID": 2,
+            "playDate": 202612031346
+        },
+        {
+            "recordID": 407,
+            "playerID": 4,
+            "playDate": 202612031347
+        },
+        {
+            "recordID": 234,
+            "playerID": 2,
+            "playDate": 202612031347
+        },
+        {
+            "recordID": 408,
+            "playerID": 4,
+            "playDate": 202612031348
+        },
+        {
+            "recordID": 235,
+            "playerID": 2,
+            "playDate": 202612031348
+        },
+        {
+            "recordID": 501,
+            "playerID": 5,
+            "playDate": 202612031351
+        },
+        {
+            "recordID": 236,
+            "playerID": 2,
+            "playDate": 202612031351
+        },
+        {
+            "recordID": 502,
+            "playerID": 5,
+            "playDate": 202612031353
+        },
+        {
+            "recordID": 237,
+            "playerID": 2,
+            "playDate": 202612031353
+        },
+        {
+            "recordID": 503,
+            "playerID": 5,
+            "playDate": 202612031354
+        },
+        {
+            "recordID": 238,
+            "playerID": 2,
+            "playDate": 202612031354
+        },
+        {
+            "recordID": 409,
+            "playerID": 4,
+            "playDate": 202612031418
+        },
+        {
+            "recordID": 239,
+            "playerID": 2,
+            "playDate": 202612031418
+        },
+        {
+            "recordID": 410,
+            "playerID": 4,
+            "playDate": 202612031420
+        },
+        {
+            "recordID": 240,
+            "playerID": 2,
+            "playDate": 202612031420
+        },
+        {
+            "recordID": 411,
+            "playerID": 4,
+            "playDate": 202612031421
+        },
+        {
+            "recordID": 241,
+            "playerID": 2,
+            "playDate": 202612031421
+        },
+        {
+            "recordID": 412,
+            "playerID": 4,
+            "playDate": 202612031421
+        },
+        {
+            "recordID": 242,
+            "playerID": 2,
+            "playDate": 202612031421
+        }
+    ],
+    "details": [
+        {
+            "detailID": 1,
+            "recordID": 101,
+            "round": 6,
+            "correct": 143,
+            "miss": 4,
+            "score": 23300,
+            "avgSpeed": 2.450000047683716,
+            "maxCombo": 49
+        },
+        {
+            "detailID": 2,
+            "recordID": 201,
+            "round": 8,
+            "correct": 162,
+            "miss": 1,
+            "score": 47550,
+            "avgSpeed": 2.7200000286102297,
+            "maxCombo": 153
+        },
+        {
+            "detailID": 3,
+            "recordID": 102,
+            "round": 7,
+            "correct": 148,
+            "miss": 1,
+            "score": 42050,
+            "avgSpeed": 2.4800000190734865,
+            "maxCombo": 134
+        },
+        {
+            "detailID": 4,
+            "recordID": 202,
+            "round": 7,
+            "correct": 151,
+            "miss": 2,
+            "score": 45700,
+            "avgSpeed": 2.549999952316284,
+            "maxCombo": 131
+        },
+        {
+            "detailID": 5,
+            "recordID": 103,
+            "round": 8,
+            "correct": 153,
+            "miss": 0,
+            "score": 51400,
+            "avgSpeed": 2.549999952316284,
+            "maxCombo": 153
+        },
+        {
+            "detailID": 6,
+            "recordID": 203,
+            "round": 8,
+            "correct": 159,
+            "miss": 2,
+            "score": 52700,
+            "avgSpeed": 2.680000066757202,
+            "maxCombo": 157
+        },
+        {
+            "detailID": 7,
+            "recordID": 104,
+            "round": 7,
+            "correct": 165,
+            "miss": 5,
+            "score": 33550,
+            "avgSpeed": 2.8299999237060549,
+            "maxCombo": 84
+        },
+        {
+            "detailID": 8,
+            "recordID": 204,
+            "round": 8,
+            "correct": 164,
+            "miss": 0,
+            "score": 54700,
+            "avgSpeed": 2.7300000190734865,
+            "maxCombo": 164
+        },
+        {
+            "detailID": 9,
+            "recordID": 105,
+            "round": 7,
+            "correct": 154,
+            "miss": 2,
+            "score": 28800,
+            "avgSpeed": 2.5999999046325685,
+            "maxCombo": 63
+        },
+        {
+            "detailID": 10,
+            "recordID": 205,
+            "round": 8,
+            "correct": 157,
+            "miss": 1,
+            "score": 43450,
+            "avgSpeed": 2.630000114440918,
+            "maxCombo": 115
+        },
+        {
+            "detailID": 11,
+            "recordID": 301,
+            "round": 7,
+            "correct": 144,
+            "miss": 2,
+            "score": 33600,
+            "avgSpeed": 2.430000066757202,
+            "maxCombo": 80
+        },
+        {
+            "detailID": 12,
+            "recordID": 206,
+            "round": 8,
+            "correct": 156,
+            "miss": 1,
+            "score": 48550,
+            "avgSpeed": 2.619999885559082,
+            "maxCombo": 152
+        },
+        {
+            "detailID": 13,
+            "recordID": 302,
+            "round": 8,
+            "correct": 156,
+            "miss": 0,
+            "score": 52300,
+            "avgSpeed": 2.5999999046325685,
+            "maxCombo": 156
+        },
+        {
+            "detailID": 14,
+            "recordID": 207,
+            "round": 6,
+            "correct": 149,
+            "miss": 5,
+            "score": 25350,
+            "avgSpeed": 2.569999933242798,
+            "maxCombo": 74
+        },
+        {
+            "detailID": 15,
+            "recordID": 303,
+            "round": 7,
+            "correct": 131,
+            "miss": 3,
+            "score": 19950,
+            "avgSpeed": 2.2300000190734865,
+            "maxCombo": 62
+        },
+        {
+            "detailID": 16,
+            "recordID": 208,
+            "round": 8,
+            "correct": 174,
+            "miss": 0,
+            "score": 57700,
+            "avgSpeed": 2.9000000953674318,
+            "maxCombo": 174
+        },
+        {
+            "detailID": 17,
+            "recordID": 304,
+            "round": 8,
+            "correct": 169,
+            "miss": 2,
+            "score": 33100,
+            "avgSpeed": 2.8499999046325685,
+            "maxCombo": 97
+        },
+        {
+            "detailID": 18,
+            "recordID": 209,
+            "round": 6,
+            "correct": 153,
+            "miss": 5,
+            "score": 22950,
+            "avgSpeed": 2.630000114440918,
+            "maxCombo": 39
+        },
+        {
+            "detailID": 19,
+            "recordID": 305,
+            "round": 8,
+            "correct": 163,
+            "miss": 0,
+            "score": 54400,
+            "avgSpeed": 2.7200000286102297,
+            "maxCombo": 163
+        },
+        {
+            "detailID": 20,
+            "recordID": 210,
+            "round": 7,
+            "correct": 160,
+            "miss": 3,
+            "score": 34950,
+            "avgSpeed": 2.7200000286102297,
+            "maxCombo": 101
+        },
+        {
+            "detailID": 21,
+            "recordID": 306,
+            "round": 8,
+            "correct": 149,
+            "miss": 3,
+            "score": 23950,
+            "avgSpeed": 2.5299999713897707,
+            "maxCombo": 68
+        },
+        {
+            "detailID": 22,
+            "recordID": 211,
+            "round": 8,
+            "correct": 162,
+            "miss": 1,
+            "score": 40050,
+            "avgSpeed": 2.7200000286102297,
+            "maxCombo": 94
+        },
+        {
+            "detailID": 23,
+            "recordID": 307,
+            "round": 8,
+            "correct": 153,
+            "miss": 1,
+            "score": 51350,
+            "avgSpeed": 2.569999933242798,
+            "maxCombo": 153
+        },
+        {
+            "detailID": 24,
+            "recordID": 212,
+            "round": 6,
+            "correct": 133,
+            "miss": 7,
+            "score": 17350,
+            "avgSpeed": 2.3299999237060549,
+            "maxCombo": 36
+        },
+        {
+            "detailID": 25,
+            "recordID": 308,
+            "round": 11,
+            "correct": 303,
+            "miss": 3,
+            "score": 79850,
+            "avgSpeed": 5.099999904632568,
+            "maxCombo": 190
+        },
+        {
+            "detailID": 26,
+            "recordID": 213,
+            "round": 11,
+            "correct": 342,
+            "miss": 1,
+            "score": 87050,
+            "avgSpeed": 5.71999979019165,
+            "maxCombo": 202
+        },
+        {
+            "detailID": 27,
+            "recordID": 309,
+            "round": 12,
+            "correct": 365,
+            "miss": 0,
+            "score": 119000,
+            "avgSpeed": 6.079999923706055,
+            "maxCombo": 365
+        },
+        {
+            "detailID": 28,
+            "recordID": 214,
+            "round": 12,
+            "correct": 350,
+            "miss": 0,
+            "score": 114500,
+            "avgSpeed": 5.829999923706055,
+            "maxCombo": 350
+        },
+        {
+            "detailID": 29,
+            "recordID": 310,
+            "round": 13,
+            "correct": 422,
+            "miss": 0,
+            "score": 137100,
+            "avgSpeed": 7.03000020980835,
+            "maxCombo": 422
+        },
+        {
+            "detailID": 30,
+            "recordID": 215,
+            "round": 11,
+            "correct": 331,
+            "miss": 2,
+            "score": 77300,
+            "avgSpeed": 5.550000190734863,
+            "maxCombo": 227
+        },
+        {
+            "detailID": 31,
+            "recordID": 311,
+            "round": 11,
+            "correct": 325,
+            "miss": 0,
+            "score": 106000,
+            "avgSpeed": 5.420000076293945,
+            "maxCombo": 325
+        },
+        {
+            "detailID": 32,
+            "recordID": 216,
+            "round": 12,
+            "correct": 346,
+            "miss": 0,
+            "score": 113300,
+            "avgSpeed": 5.769999980926514,
+            "maxCombo": 346
+        },
+        {
+            "detailID": 33,
+            "recordID": 312,
+            "round": 13,
+            "correct": 391,
+            "miss": 0,
+            "score": 127800,
+            "avgSpeed": 6.519999980926514,
+            "maxCombo": 391
+        },
+        {
+            "detailID": 34,
+            "recordID": 217,
+            "round": 12,
+            "correct": 386,
+            "miss": 1,
+            "score": 125250,
+            "avgSpeed": 6.449999809265137,
+            "maxCombo": 386
+        },
+        {
+            "detailID": 35,
+            "recordID": 313,
+            "round": 15,
+            "correct": 589,
+            "miss": 0,
+            "score": 189200,
+            "avgSpeed": 9.819999694824219,
+            "maxCombo": 589
+        },
+        {
+            "detailID": 36,
+            "recordID": 218,
+            "round": 15,
+            "correct": 525,
+            "miss": 0,
+            "score": 170000,
+            "avgSpeed": 8.75,
+            "maxCombo": 525
+        },
+        {
+            "detailID": 37,
+            "recordID": 314,
+            "round": 16,
+            "correct": 677,
+            "miss": 0,
+            "score": 216600,
+            "avgSpeed": 11.279999732971192,
+            "maxCombo": 677
+        },
+        {
+            "detailID": 38,
+            "recordID": 219,
+            "round": 16,
+            "correct": 675,
+            "miss": 0,
+            "score": 216000,
+            "avgSpeed": 11.25,
+            "maxCombo": 675
+        },
+        {
+            "detailID": 39,
+            "recordID": 315,
+            "round": 15,
+            "correct": 526,
+            "miss": 0,
+            "score": 170300,
+            "avgSpeed": 8.770000457763672,
+            "maxCombo": 526
+        },
+        {
+            "detailID": 40,
+            "recordID": 220,
+            "round": 1,
+            "correct": 0,
+            "miss": 0,
+            "score": 0,
+            "avgSpeed": 0.0,
+            "maxCombo": 0
+        },
+        {
+            "detailID": 41,
+            "recordID": 321,
+            "round": 1,
+            "correct": 56,
+            "miss": 0,
+            "score": 0,
+            "avgSpeed": 0.9300000071525574,
+            "maxCombo": 56
+        },
+        {
+            "detailID": 42,
+            "recordID": 226,
+            "round": 1,
+            "correct": 0,
+            "miss": 0,
+            "score": 0,
+            "avgSpeed": 0.0,
+            "maxCombo": 0
+        },
+        {
+            "detailID": 43,
+            "recordID": 322,
+            "round": 1,
+            "correct": 63,
+            "miss": 0,
+            "score": 0,
+            "avgSpeed": 6.300000190734863,
+            "maxCombo": 63
+        },
+        {
+            "detailID": 44,
+            "recordID": 227,
+            "round": 1,
+            "correct": 0,
+            "miss": 0,
+            "score": 0,
+            "avgSpeed": 0.0,
+            "maxCombo": 0
+        },
+        {
+            "detailID": 45,
+            "recordID": 401,
+            "round": 7,
+            "correct": 145,
+            "miss": 5,
+            "score": 23750,
+            "avgSpeed": 2.5,
+            "maxCombo": 64
+        },
+        {
+            "detailID": 46,
+            "recordID": 228,
+            "round": 8,
+            "correct": 160,
+            "miss": 1,
+            "score": 50050,
+            "avgSpeed": 2.680000066757202,
+            "maxCombo": 157
+        },
+        {
+            "detailID": 47,
+            "recordID": 402,
+            "round": 6,
+            "correct": 119,
+            "miss": 6,
+            "score": 18700,
+            "avgSpeed": 2.0799999237060549,
+            "maxCombo": 65
+        },
+        {
+            "detailID": 48,
+            "recordID": 229,
+            "round": 8,
+            "correct": 154,
+            "miss": 1,
+            "score": 47950,
+            "avgSpeed": 2.5799999237060549,
+            "maxCombo": 150
+        },
+        {
+            "detailID": 49,
+            "recordID": 403,
+            "round": 6,
+            "correct": 144,
+            "miss": 3,
+            "score": 30450,
+            "avgSpeed": 2.450000047683716,
+            "maxCombo": 73
+        },
+        {
+            "detailID": 50,
+            "recordID": 230,
+            "round": 7,
+            "correct": 138,
+            "miss": 3,
+            "score": 22150,
+            "avgSpeed": 2.3499999046325685,
+            "maxCombo": 59
+        },
+        {
+            "detailID": 51,
+            "recordID": 404,
+            "round": 7,
+            "correct": 129,
+            "miss": 2,
+            "score": 36900,
+            "avgSpeed": 2.180000066757202,
+            "maxCombo": 128
+        },
+        {
+            "detailID": 52,
+            "recordID": 231,
+            "round": 7,
+            "correct": 141,
+            "miss": 3,
+            "score": 34750,
+            "avgSpeed": 2.4000000953674318,
+            "maxCombo": 83
+        },
+        {
+            "detailID": 53,
+            "recordID": 405,
+            "round": 5,
+            "correct": 118,
+            "miss": 7,
+            "score": 17350,
+            "avgSpeed": 2.0799999237060549,
+            "maxCombo": 43
+        },
+        {
+            "detailID": 54,
+            "recordID": 232,
+            "round": 8,
+            "correct": 157,
+            "miss": 0,
+            "score": 52600,
+            "avgSpeed": 2.619999885559082,
+            "maxCombo": 157
+        },
+        {
+            "detailID": 55,
+            "recordID": 406,
+            "round": 7,
+            "correct": 147,
+            "miss": 2,
+            "score": 28300,
+            "avgSpeed": 2.4800000190734865,
+            "maxCombo": 61
+        },
+        {
+            "detailID": 56,
+            "recordID": 233,
+            "round": 7,
+            "correct": 135,
+            "miss": 1,
+            "score": 33450,
+            "avgSpeed": 2.2699999809265138,
+            "maxCombo": 101
+        },
+        {
+            "detailID": 57,
+            "recordID": 407,
+            "round": 6,
+            "correct": 139,
+            "miss": 4,
+            "score": 19600,
+            "avgSpeed": 2.380000114440918,
+            "maxCombo": 43
+        },
+        {
+            "detailID": 58,
+            "recordID": 234,
+            "round": 5,
+            "correct": 113,
+            "miss": 9,
+            "score": 19450,
+            "avgSpeed": 2.0299999713897707,
+            "maxCombo": 33
+        },
+        {
+            "detailID": 59,
+            "recordID": 408,
+            "round": 7,
+            "correct": 149,
+            "miss": 4,
+            "score": 25600,
+            "avgSpeed": 2.549999952316284,
+            "maxCombo": 71
+        },
+        {
+            "detailID": 60,
+            "recordID": 235,
+            "round": 6,
+            "correct": 137,
+            "miss": 5,
+            "score": 27450,
+            "avgSpeed": 2.369999885559082,
+            "maxCombo": 61
+        },
+        {
+            "detailID": 61,
+            "recordID": 501,
+            "round": 6,
+            "correct": 123,
+            "miss": 8,
+            "score": 12600,
+            "avgSpeed": 2.180000066757202,
+            "maxCombo": 49
+        },
+        {
+            "detailID": 62,
+            "recordID": 236,
+            "round": 6,
+            "correct": 147,
+            "miss": 2,
+            "score": 19300,
+            "avgSpeed": 2.4800000190734865,
+            "maxCombo": 74
+        },
+        {
+            "detailID": 63,
+            "recordID": 502,
+            "round": 7,
+            "correct": 147,
+            "miss": 3,
+            "score": 24250,
+            "avgSpeed": 2.5,
+            "maxCombo": 59
+        },
+        {
+            "detailID": 64,
+            "recordID": 237,
+            "round": 6,
+            "correct": 125,
+            "miss": 3,
+            "score": 26050,
+            "avgSpeed": 2.130000114440918,
+            "maxCombo": 56
+        },
+        {
+            "detailID": 65,
+            "recordID": 503,
+            "round": 7,
+            "correct": 157,
+            "miss": 1,
+            "score": 35950,
+            "avgSpeed": 2.630000114440918,
+            "maxCombo": 95
+        },
+        {
+            "detailID": 66,
+            "recordID": 238,
+            "round": 6,
+            "correct": 135,
+            "miss": 3,
+            "score": 26950,
+            "avgSpeed": 2.299999952316284,
+            "maxCombo": 64
+        },
+        {
+            "detailID": 67,
+            "recordID": 409,
+            "round": 1,
+            "correct": 104,
+            "miss": 0,
+            "score": 0,
+            "avgSpeed": 10.399999618530274,
+            "maxCombo": 104
+        },
+        {
+            "detailID": 68,
+            "recordID": 239,
+            "round": 1,
+            "correct": 97,
+            "miss": 0,
+            "score": 0,
+            "avgSpeed": 9.699999809265137,
+            "maxCombo": 97
+        },
+        {
+            "detailID": 69,
+            "recordID": 410,
+            "round": 1,
+            "correct": 122,
+            "miss": 0,
+            "score": 0,
+            "avgSpeed": 12.199999809265137,
+            "maxCombo": 122
+        },
+        {
+            "detailID": 70,
+            "recordID": 240,
+            "round": 1,
+            "correct": 88,
+            "miss": 0,
+            "score": 0,
+            "avgSpeed": 8.800000190734864,
+            "maxCombo": 88
+        },
+        {
+            "detailID": 71,
+            "recordID": 411,
+            "round": 1,
+            "correct": 121,
+            "miss": 0,
+            "score": 0,
+            "avgSpeed": 12.100000381469727,
+            "maxCombo": 121
+        },
+        {
+            "detailID": 72,
+            "recordID": 241,
+            "round": 1,
+            "correct": 89,
+            "miss": 0,
+            "score": 0,
+            "avgSpeed": 8.899999618530274,
+            "maxCombo": 89
+        },
+        {
+            "detailID": 73,
+            "recordID": 412,
+            "round": 1,
+            "correct": 80,
+            "miss": 1,
+            "score": 6250,
+            "avgSpeed": 8.100000381469727,
+            "maxCombo": 63
+        },
+        {
+            "detailID": 74,
+            "recordID": 242,
+            "round": 1,
+            "correct": 85,
+            "miss": 0,
+            "score": 0,
+            "avgSpeed": 8.5,
+            "maxCombo": 85
+        }
+    ]
+}

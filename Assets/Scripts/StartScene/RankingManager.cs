@@ -1,0 +1,177 @@
+using System.Collections.Generic;
+using System.Linq;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class RankingManager : MonoBehaviour
+{
+    public static RankingManager Instance;
+    GameDatabase db;
+
+    [SerializeField] GameObject rankingUI;
+    TextMeshProUGUI unitText;
+    TextMeshProUGUI[] nameTexts = new TextMeshProUGUI[10];
+    TextMeshProUGUI[] contentTexts = new TextMeshProUGUI[10];
+    TextMeshProUGUI[] detailTexts = new TextMeshProUGUI[8];
+
+    Image selectImage;
+
+    public int selectRankNumber;
+    public int selectDataNumber;
+
+    void Awake()
+    {
+        Instance = this;
+    }
+
+    void Start()
+    {
+        db = DataManager.Instance.db;
+        Init();
+        UpdateUI();
+    }
+
+    void Update()
+    {
+        SelectImageControl();
+        UpdateUI();
+    }
+
+    void Init()
+    {
+        unitText = rankingUI.transform.GetChild(2).GetChild(1).GetComponent<TextMeshProUGUI>();
+        for (int i = 0; i < 10; i++)
+        {
+            nameTexts[i] = rankingUI.transform.GetChild(2).GetChild(4).GetChild(i).GetComponent<TextMeshProUGUI>();
+            contentTexts[i] = rankingUI.transform.GetChild(2).GetChild(5).GetChild(i).GetComponent<TextMeshProUGUI>();
+        }
+        for (int i = 0; i < 8; i++)
+        {
+            detailTexts[i] = rankingUI.transform.GetChild(3).GetChild(3).GetChild(i).GetComponent<TextMeshProUGUI>();
+        }
+
+        selectImage = rankingUI.transform.GetChild(2).GetChild(2).GetComponent<Image>();
+    }
+
+    void UpdateUI()
+    {
+        List<DetailTable> sortedDetails = db.details.OrderByDescending(d => d.score).ToList();
+        string unit = null;
+        switch (selectRankNumber)
+        {
+            case 0:     // score
+                sortedDetails = db.details.OrderByDescending(d => d.score).ToList();
+                unit = $"SCORE";
+                break;
+            case 1:     // round
+                sortedDetails = db.details.OrderByDescending(d => d.round).ToList();
+                unit = $"ROUND";
+                break;
+            case 2:     // correct
+                sortedDetails = db.details.OrderByDescending(d => d.correct).ToList();
+                unit = $"CORRECT";
+                break;
+            case 3:     // miss
+                sortedDetails = db.details.OrderBy(d => d.miss).ToList();
+                unit = $"MISS";
+                break;
+            case 4:     // avgSpeed
+                sortedDetails = db.details.OrderByDescending(d => d.avgSpeed).ToList();
+                unit = $"INPUT/SEC";
+                break;
+            case 5:     // maxCombo
+                sortedDetails = db.details.OrderByDescending(d => d.maxCombo).ToList();
+                unit = $"MAXCOMBO";
+                break;
+        }
+
+        unitText.text = $"Top 10 ({unit})";
+
+        DetailTable detail;
+        RecordTable record;
+        PlayerTable player;
+
+        string playerName;
+
+        // Ranking表示
+        for (int i = 0; i < contentTexts.Length; i++)
+        {
+            if (sortedDetails.Count > i)
+            {
+                detail = sortedDetails[i];
+
+                // detail の recordID から記録データとプレイヤー名を取得
+                record = db.records.FirstOrDefault(r => r.recordID == detail.recordID);
+                player = record != null ? db.players.FirstOrDefault(p => p.playerID == record.playerID) : null;
+
+                playerName = player != null ? player.name : "--------";
+                nameTexts[i].text = playerName;
+
+                string content = null;
+                switch (selectRankNumber)
+                {
+                    case 0:     // score
+                        content = $"{detail.score:D6}";
+                        break;
+                    case 1:     // round
+                        content = $"{detail.round:D3}";
+                        break;
+                    case 2:     // correct
+                        content = $"{detail.correct:D3}";
+                        break;
+                    case 3:     // miss
+                        content = $"{detail.miss:D3}";
+                        break;
+                    case 4:     // avgSpeed
+                        content = $"{detail.avgSpeed:F2}";
+                        break;
+                    case 5:     // maxCombo
+                        content = $"{detail.maxCombo:D3}";
+                        break;
+                }
+                contentTexts[i].text = content;
+            }
+            else
+            {
+                // 記録がまだない順位の枠は空欄（またはハイフン）にする
+                contentTexts[i].text = "--------";
+            }
+        }
+
+        detail = sortedDetails[selectDataNumber];
+        record = db.records.FirstOrDefault(r => r.recordID == detail.recordID);
+        player = record != null ? db.players.FirstOrDefault(p => p.playerID == record.playerID) : null;
+
+        playerName = player != null ? player.name : "--------";
+        detailTexts[0].text = playerName;               // name
+        detailTexts[1].text = $"{(record.playDate / 10000).ToString("0000/00/00")}";     // date
+        detailTexts[2].text = $"{detail.round}";        // round
+        detailTexts[3].text = $"{detail.correct}";      // correct
+        detailTexts[4].text = $"{detail.miss}";         // miss
+        detailTexts[5].text = $"{detail.score}";        // score
+        detailTexts[6].text = $"{detail.avgSpeed}";     // avgSpeed
+        detailTexts[7].text = $"{detail.maxCombo}";     // maxCombo
+    }
+
+    void SelectImageControl()
+    {
+        float y = 245f - (60f * selectDataNumber);
+
+        RectTransform rect = selectImage.transform.GetComponent<RectTransform>();
+        if (selectDataNumber != 10) rect.localPosition = new Vector3(-325f, y, 0f);
+        else rect.localPosition = new Vector3(875f, -450f, 0f);
+    }
+
+    public void Enter()
+    {
+        InfoReset();
+        StartSceneManager.Instance.ChangeMenu(StartSceneState.Main);
+    }
+
+    void InfoReset()
+    {
+        selectRankNumber = 0;
+        selectDataNumber = 0;
+    }
+}

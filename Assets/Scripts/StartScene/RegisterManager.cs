@@ -1,10 +1,9 @@
-﻿using JetBrains.Annotations;
-using TMPro;
+﻿using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using static UnityEngine.Rendering.DebugUI.Table;
 
-public class RegisterManager : MonoBehaviour
+
+public class RegisterManager : UIAnimation
 {
     public static RegisterManager Instance;
 
@@ -18,6 +17,8 @@ public class RegisterManager : MonoBehaviour
     Vector2[,] inputVector = new Vector2[10, 4];
     Image selectImage;
     [HideInInspector] public Vector2 selectVector;
+    RectTransform completionWindow;
+    TextMeshProUGUI newNameText;
 
     private void Awake()
     {
@@ -53,8 +54,10 @@ public class RegisterManager : MonoBehaviour
                 inputVector[x, y] = new Vector2(col, row);
             }
         }
-        selectImage = registerUI.transform.GetChild(11).GetComponent<Image>();
-
+        selectImage = registerUI.transform.GetChild(12).GetComponent<Image>();
+        completionWindow = registerUI.transform.GetChild(11).GetComponent<RectTransform>();
+        newNameText = registerUI.transform.GetChild(11).GetChild(3).GetComponent<TextMeshProUGUI>();
+        
         // Textを初期化        
         InfoReset();
     }
@@ -113,7 +116,12 @@ public class RegisterManager : MonoBehaviour
             }
             else if (selectVector.x == 2)
             {
-                //StartSceneManager.Instance.ChangeMenu(StartSceneState.Main);
+                DataManager.Instance.RegisterPlayer(playerName);
+                Expand(completionWindow, 0.1f);
+                newNameText.text = playerName;
+
+                DelayShrink(completionWindow, 1f, 0.1f);
+                InfoReset();
             }
         }
     }

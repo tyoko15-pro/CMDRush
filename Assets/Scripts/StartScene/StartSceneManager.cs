@@ -33,6 +33,10 @@ public class StartSceneManager : MonoBehaviour
     [HideInInspector] public int selectModeNumber = 0;
     [HideInInspector] public int selectGameNumber = 0;
     Image[] inputImages = new Image[2];
+    [SerializeField] Sprite[] inputSprites;
+
+    TextMeshProUGUI[] playerNameTexts = new TextMeshProUGUI[2];
+    public int[] selectPlayerNumbers = new int[2];
     void Awake()
     {
         Instance = this;
@@ -69,8 +73,14 @@ public class StartSceneManager : MonoBehaviour
         rankingMenu = ui.transform.GetChild(3).gameObject;
         gameMenu = ui.transform.GetChild(4).gameObject;
         selectModeImage = gameMenu.transform.GetChild(0).GetChild(1).GetComponent<Image>();
-        selectGameImage = gameMenu.transform.GetChild(3).GetChild(3).GetComponent<Image>();
-        for (int i = 0; i < inputImages.Length; i++) inputImages[i] = gameMenu.transform.GetChild(i + 1).GetChild(2).GetComponent<Image>();
+        selectGameImage = gameMenu.transform.GetChild(3).GetChild(4).GetComponent<Image>();
+        for (int i = 0; i < 2; i++)
+        {
+            playerNameTexts[i] = gameMenu.transform.GetChild(i + 1).GetChild(1).GetComponent<TextMeshProUGUI>();
+            inputImages[i] = gameMenu.transform.GetChild(i + 1).GetChild(2).GetComponent<Image>();
+        }
+        selectPlayerNumbers[0] = 0;
+        selectPlayerNumbers[1] = 1;
         gameMasterText = ui.transform.GetChild(5).GetComponent<TextMeshProUGUI>();
 
         gameMasterText.text = $"Game Master : 1P";
@@ -97,26 +107,36 @@ public class StartSceneManager : MonoBehaviour
 
     void GameMenuControl()
     {
+        // Game‘I‘ð
+        RectTransform gameRect = selectGameImage.GetComponent<RectTransform>();        
         if (selectGameNumber == 0)
         {
-            RectTransform rect = selectGameImage.GetComponent<RectTransform>();
-            rect.anchoredPosition = new Vector2(-410, rect.anchoredPosition.y);
+            gameRect.anchoredPosition = new Vector2(-630f, gameRect.anchoredPosition.y);
         }
         else if (selectGameNumber == 1)
         {
-            RectTransform rect = selectGameImage.GetComponent<RectTransform>();
-            rect.anchoredPosition = new Vector2(40, rect.anchoredPosition.y);
+            gameRect.anchoredPosition = new Vector2(-185f, gameRect.anchoredPosition.y);
+        }
+        else if (selectGameNumber == 2)
+        {
+            gameRect.anchoredPosition = new Vector2(265f, gameRect.anchoredPosition.y);
         }
 
+        // Mode‘I‘ð
+        RectTransform modeRect = selectModeImage.GetComponent<RectTransform>();
         if (selectModeNumber == 0)
         {
-            RectTransform rect = selectModeImage.GetComponent<RectTransform>();
-            rect.anchoredPosition = new Vector2(rect.anchoredPosition.x, -25);
+            modeRect.anchoredPosition = new Vector2(modeRect.anchoredPosition.x, -25f);
         }
         else if (selectModeNumber == 1)
+        {            
+            modeRect.anchoredPosition = new Vector2(modeRect.anchoredPosition.x, -85f);
+        }
+
+        // Player‘I‘ð
+        for (int i = 0; i < selectPlayerNumbers.Length; i++)
         {
-            RectTransform rect = selectModeImage.GetComponent<RectTransform>();
-            rect.anchoredPosition = new Vector2(rect.anchoredPosition.x, -85);
+            playerNameTexts[i].text = DataManager.Instance.db.players[selectPlayerNumbers[i]].name;
         }
     }
 
@@ -138,25 +158,58 @@ public class StartSceneManager : MonoBehaviour
 
     public void GameMenuEnter()
     {
-        if (selectModeNumber == 0)
-        {
-            // Match
-        }
-        else if (selectModeNumber == 1)
-        {
-            // Practice
-        }
-
         if (selectGameNumber == 0)
         {
             // 1P
+            if (selectModeNumber == 0)
+            {
+                // Match
+            }
+            else if (selectModeNumber == 1)
+            {
+                // Practice
+            }
         }
         else if (selectGameNumber == 1)
         {
             // 2P
+            if (selectModeNumber == 0)
+            {
+                // Match
+            }
+            else if (selectModeNumber == 1)
+            {
+                // Practice
+            }
+        }
+        else if (selectGameNumber == 2)
+        {
+            // Return
+            ResetGameInfo();
+            ChangeMenu(StartSceneState.Main);
         }
     }
-    
+
+    public void UpdateControllerImage(int i, ControllerKind kind)
+    {
+        switch (kind) 
+        {
+            case ControllerKind.Keyboard:
+                if (i == 0) inputImages[0].sprite = inputSprites[0];
+                if (i == 1) inputImages[1].sprite = inputSprites[4];
+                break;
+            case ControllerKind.Xbox:
+                inputImages[i].sprite = inputSprites[1];
+                break;
+            case ControllerKind.Nintendo:
+                inputImages[i].sprite = inputSprites[2];
+                break;
+            case ControllerKind.PlayStaytion:
+                inputImages[i].sprite = inputSprites[3];
+                break;
+        }
+    }
+
     public void ChangeMenu(StartSceneState s)
     {
         switch (s)
