@@ -17,8 +17,8 @@ public class RankingManager : MonoBehaviour
 
     Image selectImage;
 
-    public int selectRankNumber;
-    public int selectDataNumber;
+    [HideInInspector] public int selectRankNumber;
+    [HideInInspector] public int selectDataNumber;
 
     void Awake()
     {
@@ -139,6 +139,7 @@ public class RankingManager : MonoBehaviour
             }
         }
 
+        if (selectDataNumber == 10) return;
         detail = sortedDetails[selectDataNumber];
         record = db.records.FirstOrDefault(r => r.recordID == detail.recordID);
         player = record != null ? db.players.FirstOrDefault(p => p.playerID == record.playerID) : null;

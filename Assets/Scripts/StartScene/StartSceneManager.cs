@@ -1,3 +1,4 @@
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using UnityEngine;
 using TMPro;
@@ -8,6 +9,7 @@ public enum StartSceneState
     Register,
     Ranking,
     Game,
+    Kind
 }
 
 public class StartSceneManager : MonoBehaviour
@@ -21,22 +23,30 @@ public class StartSceneManager : MonoBehaviour
     GameObject mainMenu;
     Image selectMainImage;
     [HideInInspector] public int selectMainNumber = 1;
-
+    
+    // 登録メニュー
     GameObject registerMenu;
+
+    // ランキングメニュー
     GameObject rankingMenu;
+
+    // ゲームメニュー
     GameObject gameMenu;
-
-
-    TextMeshProUGUI gameMasterText;
+    GameObject playMenu;
     Image selectModeImage;
-    Image selectGameImage;
+    Image selectPlayImage;
     [HideInInspector] public int selectModeNumber = 0;
-    [HideInInspector] public int selectGameNumber = 0;
+    [HideInInspector] public int selectPlayNumber = 0;
     Image[] inputImages = new Image[2];
     [SerializeField] Sprite[] inputSprites;
-
     TextMeshProUGUI[] playerNameTexts = new TextMeshProUGUI[2];
-    public int[] selectPlayerNumbers = new int[2];
+    [HideInInspector] public int[] selectPlayerNumbers = new int[2];
+    GameObject kindMenu;
+    Image selectKindImage;
+    [HideInInspector] public int selectKindNumber;
+
+    TextMeshProUGUI gameMasterText;
+
     void Awake()
     {
         Instance = this;
@@ -45,7 +55,7 @@ public class StartSceneManager : MonoBehaviour
     void Start()
     {
         Init();
-        //ChangeMenu(StartSceneState.Main);
+        ChangeMenu(state);
     }
 
     void Update()
@@ -60,29 +70,37 @@ public class StartSceneManager : MonoBehaviour
             case StartSceneState.Ranking:
                 break;
             case StartSceneState.Game:
-                GameMenuControl();
+                PlayMenuControl();
+                break;
+            case StartSceneState.Kind:
+                KindMenuControl();
                 break;
         }
     }
 
     void Init()
     {
+        // 取得
         mainMenu = ui.transform.GetChild(1).gameObject;
         selectMainImage = mainMenu.transform.GetChild(1).GetChild(3).GetComponent<Image>();
         registerMenu = ui.transform.GetChild(2).gameObject;
         rankingMenu = ui.transform.GetChild(3).gameObject;
         gameMenu = ui.transform.GetChild(4).gameObject;
+        playMenu = gameMenu.transform.GetChild(3).gameObject;
         selectModeImage = gameMenu.transform.GetChild(0).GetChild(1).GetComponent<Image>();
-        selectGameImage = gameMenu.transform.GetChild(3).GetChild(4).GetComponent<Image>();
+        selectPlayImage = gameMenu.transform.GetChild(3).GetChild(4).GetComponent<Image>();
         for (int i = 0; i < 2; i++)
         {
             playerNameTexts[i] = gameMenu.transform.GetChild(i + 1).GetChild(1).GetComponent<TextMeshProUGUI>();
             inputImages[i] = gameMenu.transform.GetChild(i + 1).GetChild(2).GetComponent<Image>();
         }
-        selectPlayerNumbers[0] = 0;
-        selectPlayerNumbers[1] = 1;
+        kindMenu = gameMenu.transform.GetChild(4).gameObject;
+        selectKindImage = kindMenu.transform.GetChild(kindMenu.transform.childCount -1).GetComponent<Image>();
         gameMasterText = ui.transform.GetChild(5).GetComponent<TextMeshProUGUI>();
 
+        // 初期化
+        selectPlayerNumbers[0] = 0;
+        selectPlayerNumbers[1] = 1;
         gameMasterText.text = $"Game Master : 1P";
     }
 
@@ -105,19 +123,19 @@ public class StartSceneManager : MonoBehaviour
         }
     }
 
-    void GameMenuControl()
+    void PlayMenuControl()
     {
         // Game選択
-        RectTransform gameRect = selectGameImage.GetComponent<RectTransform>();        
-        if (selectGameNumber == 0)
+        RectTransform gameRect = selectPlayImage.GetComponent<RectTransform>();        
+        if (selectPlayNumber == 0)
         {
             gameRect.anchoredPosition = new Vector2(-630f, gameRect.anchoredPosition.y);
         }
-        else if (selectGameNumber == 1)
+        else if (selectPlayNumber == 1)
         {
             gameRect.anchoredPosition = new Vector2(-185f, gameRect.anchoredPosition.y);
         }
-        else if (selectGameNumber == 2)
+        else if (selectPlayNumber == 2)
         {
             gameRect.anchoredPosition = new Vector2(265f, gameRect.anchoredPosition.y);
         }
@@ -140,6 +158,21 @@ public class StartSceneManager : MonoBehaviour
         }
     }
 
+    void KindMenuControl()
+    {
+        RectTransform rect = selectKindImage.GetComponent<RectTransform>();
+        if (selectKindNumber < 4)
+        {
+            float y = -250f - 60f * selectKindNumber;
+            rect.localPosition = new Vector2(-400f, y);
+        }
+        else
+        {
+            float y = -250f - 60f * (selectKindNumber - 4);
+            rect.localPosition = new Vector2(100f, y);
+        }
+    }
+
     public void MainMenuEnter()
     {
         if (selectMainNumber == 0)
@@ -156,37 +189,38 @@ public class StartSceneManager : MonoBehaviour
         }
     }
 
-    public void GameMenuEnter()
+    public void PlayMenuEnter()
     {
-        if (selectGameNumber == 0)
+        switch (selectPlayNumber)
         {
-            // 1P
-            if (selectModeNumber == 0)
-            {
-                // Match
-            }
-            else if (selectModeNumber == 1)
-            {
-                // Practice
-            }
+            case 0:
+            case 1:
+                ChangeMenu(StartSceneState.Kind);
+                break;
+            case 2:
+                ResetGameInfo();
+                ChangeMenu(StartSceneState.Main);
+                break;
         }
-        else if (selectGameNumber == 1)
+    }
+
+    public void KindMenuEnter()
+    {
+        switch (selectKindNumber)
         {
-            // 2P
-            if (selectModeNumber == 0)
-            {
-                // Match
-            }
-            else if (selectModeNumber == 1)
-            {
-                // Practice
-            }
-        }
-        else if (selectGameNumber == 2)
-        {
-            // Return
-            ResetGameInfo();
-            ChangeMenu(StartSceneState.Main);
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+                GameCreator.Instance.gamePlay = (selectPlayNumber == 0) ? GamePlay.OnePlay : GamePlay.TwoPlay;
+                GameCreator.Instance.gameMode = (selectModeNumber == 0) ? GameMode.Match : GameMode.Practice;
+                GameCreator.Instance.gameKind = (GameKind)selectKindNumber;
+
+                SceneManager.LoadScene("GameScene");
+                break;
+            case 4:
+                ChangeMenu(StartSceneState.Game); 
+                break;
         }
     }
 
@@ -242,9 +276,21 @@ public class StartSceneManager : MonoBehaviour
                 mainMenu.SetActive(false);
                 registerMenu.SetActive(false);
                 rankingMenu.SetActive(false);
-                gameMenu.SetActive(true); 
+                gameMenu.SetActive(true);
+                playMenu.SetActive(true);
+                kindMenu.SetActive(false);
                 gameMasterText.gameObject.SetActive(true);
                 state = StartSceneState.Game;
+                break;
+            case StartSceneState.Kind:
+                mainMenu.SetActive(false);
+                registerMenu.SetActive(false);
+                rankingMenu.SetActive(false);
+                gameMenu.SetActive(true);
+                playMenu.SetActive(false);
+                kindMenu.SetActive(true);
+                gameMasterText.gameObject.SetActive(true);
+                state = StartSceneState.Kind;
                 break;
         }
 
@@ -259,7 +305,8 @@ public class StartSceneManager : MonoBehaviour
 
     void ResetGameInfo()
     {
-        selectModeNumber = 0;
-        selectGameNumber = 0;
+        if (state != StartSceneState.Kind && state != StartSceneState.Game) selectModeNumber = 0;
+        if (state != StartSceneState.Kind && state != StartSceneState.Game) selectPlayNumber = 0;
+        selectKindNumber = 0;
     }
 }

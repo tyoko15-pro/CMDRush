@@ -16,7 +16,7 @@ public class StartSceneInputManager : MonoBehaviour
 {
     public static StartSceneInputManager Instance;
 
-    public int contactPlayerNumber;
+    [HideInInspector] public int contactPlayerNumber;
 
     [SerializeField] GameObject inputPrefab;
     ControllerKind[] controllerKinds = new ControllerKind[2];
@@ -102,6 +102,7 @@ public class StartSceneInputManager : MonoBehaviour
                 controlScheme: "Keyboard&Mouse", // InputActionsÇ≈ê›íËÇµÇΩÉXÉLÅ[ÉÄñº
                 pairWithDevice: Keyboard.current
             );
+            p1.GetComponent<StartSceneInput>().playerNumber = 0;
             controllerKinds[0] = ControllerKind.Keyboard;
             controllerKinds[1] = ControllerKind.Keyboard;
 

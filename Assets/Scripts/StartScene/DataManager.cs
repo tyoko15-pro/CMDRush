@@ -56,7 +56,7 @@ public class DataManager : MonoBehaviour
             Destroy(gameObject);
             return;
         }
-        string folderPath = @"C:\tyko15-pro\CMDRush";
+        string folderPath = @"C:\tyoko15-pro\CMDRush";
         filePath = Path.Combine(folderPath, "ranking_db.json");
         LoadDatabase();
     }
@@ -67,7 +67,7 @@ public class DataManager : MonoBehaviour
         {
             string json = JsonUtility.ToJson(db, true);
             File.WriteAllText(filePath, json);
-            Debug.Log($"保存完了: {filePath}");
+            //Debug.Log($"保存完了: {filePath}");
         }
         catch (Exception e)
         {
@@ -85,13 +85,13 @@ public class DataManager : MonoBehaviour
                 db = JsonUtility.FromJson<GameDatabase>(json);
 
                 if (db == null) db = new GameDatabase();
-                Debug.Log("JSON読み込み完了");
+                //Debug.Log("JSON読み込み完了");
             }
             else
             {
                 db = new GameDatabase();
                 SaveDatabase();
-                Debug.Log("新規データベースを作成しました");
+                //Debug.Log("新規データベースを作成しました");
             }
         }
         catch (Exception e)
