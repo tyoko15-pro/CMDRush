@@ -144,10 +144,12 @@ public class StartSceneManager : MonoBehaviour
         RectTransform modeRect = selectModeImage.GetComponent<RectTransform>();
         if (selectModeNumber == 0)
         {
+            for (int i = 0; i < 2; i++) playerNameTexts[i].gameObject.SetActive(true);
             modeRect.anchoredPosition = new Vector2(modeRect.anchoredPosition.x, -25f);
         }
         else if (selectModeNumber == 1)
-        {            
+        {
+            for (int i = 0; i < 2; i++) playerNameTexts[i].gameObject.SetActive(false);
             modeRect.anchoredPosition = new Vector2(modeRect.anchoredPosition.x, -85f);
         }
 
@@ -212,10 +214,14 @@ public class StartSceneManager : MonoBehaviour
             case 1:
             case 2:
             case 3:
-                GameCreator.Instance.gamePlay = (selectPlayNumber == 0) ? GamePlay.OnePlay : GamePlay.TwoPlay;
-                GameCreator.Instance.gameMode = (selectModeNumber == 0) ? GameMode.Match : GameMode.Practice;
-                GameCreator.Instance.gameKind = (GameKind)selectKindNumber;
-
+                // Game‚ÌÝ’è
+                GameCreator.Instance.gamePlay = (selectPlayNumber == 0) ? GamePlay.OnePlay : GamePlay.TwoPlay;          // PlayÝ’è
+                GameCreator.Instance.gameMode = (selectModeNumber == 0) ? GameMode.Match : GameMode.Practice;           // ModeÝ’è
+                GameCreator.Instance.gameKind = (GameKind)selectKindNumber;                                             // KindÝ’è
+                // Player‚ÌÝ’è
+                if (selectModeNumber == 0) for (int i = 0; i < 2; i++) GameCreator.Instance.playerNumbers[i] = selectPlayerNumbers[i];  // PlayerÝ’è
+                else for (int i = 0; i < 2; i++) GameCreator.Instance.playerNumbers[i] = -1;
+                // Scene‘JˆÚ
                 SceneManager.LoadScene("GameScene");
                 break;
             case 4:

@@ -23,10 +23,12 @@ public enum GameKind
 public class GameCreator : MonoBehaviour
 {
     public static GameCreator Instance;
-
+    // Game‚Ìİ’è
     public GamePlay gamePlay;
     public GameMode gameMode;
     public GameKind gameKind;
+    // Player‚Ìİ’è
+    public int[] playerNumbers = new int[2];
 
     void Awake()
     {
