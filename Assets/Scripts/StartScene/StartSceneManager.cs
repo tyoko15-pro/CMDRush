@@ -215,12 +215,12 @@ public class StartSceneManager : MonoBehaviour
             case 2:
             case 3:
                 // GameÇÃê›íË
-                GameCreator.Instance.gamePlay = (selectPlayNumber == 0) ? GamePlay.OnePlay : GamePlay.TwoPlay;          // Playê›íË
-                GameCreator.Instance.gameMode = (selectModeNumber == 0) ? GameMode.Match : GameMode.Practice;           // Modeê›íË
-                GameCreator.Instance.gameKind = (GameKind)selectKindNumber;                                             // Kindê›íË
+                GameSetting.Instance.gamePlay = (selectPlayNumber == 0) ? GamePlay.OnePlay : GamePlay.TwoPlay;          // Playê›íË
+                GameSetting.Instance.gameMode = (selectModeNumber == 0) ? GameMode.Match : GameMode.Practice;           // Modeê›íË
+                GameSetting.Instance.gameKind = (GameKind)selectKindNumber;                                             // Kindê›íË
                 // PlayerÇÃê›íË
-                if (selectModeNumber == 0) for (int i = 0; i < 2; i++) GameCreator.Instance.playerNumbers[i] = selectPlayerNumbers[i];  // Playerê›íË
-                else for (int i = 0; i < 2; i++) GameCreator.Instance.playerNumbers[i] = -1;
+                if (selectModeNumber == 0) for (int i = 0; i < 2; i++) GameSetting.Instance.playerNumbers[i] = selectPlayerNumbers[i];  // Playerê›íË
+                else for (int i = 0; i < 2; i++) GameSetting.Instance.playerNumbers[i] = -1;
                 // SceneëJà⁄
                 SceneManager.LoadScene("GameScene");
                 break;

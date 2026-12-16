@@ -1,8 +1,8 @@
-using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.DualShock;
 using UnityEngine.InputSystem.Switch;
 using UnityEngine.InputSystem.XInput;
+using UnityEngine.InputSystem;
+using UnityEngine;
 
 public enum ControllerKind
 {
@@ -20,7 +20,6 @@ public class StartSceneInputManager : MonoBehaviour
 
     [SerializeField] GameObject inputPrefab;
     ControllerKind[] controllerKinds = new ControllerKind[2];
-    bool ConnectedFlag;
 
     void Awake()
     {

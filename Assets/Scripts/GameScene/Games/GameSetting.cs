@@ -20,9 +20,9 @@ public enum GameKind
     Challenge
 }
 
-public class GameCreator : MonoBehaviour
+public class GameSetting : MonoBehaviour
 {
-    public static GameCreator Instance;
+    public static GameSetting Instance;
     // Game‚Ìİ’è
     public GamePlay gamePlay;
     public GameMode gameMode;
