@@ -286,9 +286,6 @@ public class NotesController : MonoBehaviour
                 notesList[i].MoveAnimation(moveTime);
             }
             yield return new WaitForSeconds(moveTime);
-
-            // íxâÑ
-            yield return new WaitForSeconds(setupTestNotesDelayTime);
             count++;
         }
         // èIóπ
@@ -321,9 +318,6 @@ public class NotesController : MonoBehaviour
                 for (int i = 0; i < notesList.Count; i++) notesList[i].MoveAnimation(moveTime);
                 yield return new WaitForSeconds(moveTime);
             }
-
-            // íxâÑ
-            yield return new WaitForSeconds(setupNotesDelayTime);
             count++;
         }
         // èIóπ

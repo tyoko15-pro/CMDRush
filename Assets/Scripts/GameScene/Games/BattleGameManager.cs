@@ -2,34 +2,7 @@ using UnityEngine;
 
 public class BattleGameManager : GameGeneral
 {
-
-    void Awake()
-    {
-        Instance = this;
-    }
-
-    void Start()
-    {
-        CreateNotesTypeList();
-        StartDelay(Setup);
-    }
-
-    void Setup()
-    {
-        testFlag = true;
-    }
-
-    void Update()
-    {
-        if (!gameFlag && readyFlags[0] && readyFlags[1])
-        {
-            notesControllers[0].SetupNotes();
-            notesControllers[1].SetupNotes();
-            startFlag = true;
-        }
-    }
-
-    void CreateNotesTypeList()
+    public override void CreateNotesTypeList()
     {
         for (int i = 0; i < 275; i++)
         {
