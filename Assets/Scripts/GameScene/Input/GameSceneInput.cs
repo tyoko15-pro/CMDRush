@@ -4,7 +4,17 @@ using UnityEngine;
 public class GameSceneInput : MonoBehaviour
 {
     GameGeneral game;
-    NotesController notesController;
+    Gamepad gamepad;
+    public Gamepad Gamepad
+    {
+        get => gamepad;
+        set
+        {
+            gamepad = value;
+            notesController.gamepad = value;
+        }
+    }
+    NotesController notesController;    
     public NotesController NotesController
     {
         get => notesController;
@@ -19,6 +29,8 @@ public class GameSceneInput : MonoBehaviour
 
     // Notesデザイン変更
     bool changeNotesDesignFlag;
+
+    bool onceFlag;
 
     void Start()
     {
@@ -45,12 +57,22 @@ public class GameSceneInput : MonoBehaviour
         {
             notesController.JudgeNotes(2);
         }
+        else if (context.started && game.endFlag && !onceFlag)
+        {
+            game.AgainEnter();
+            onceFlag = true;
+        }
     }
     public void InputDownButton(InputAction.CallbackContext context)
     {
         if (context.started && (game.testFlag || game.gameFlag))
         {
             notesController.JudgeNotes(3);
+        }
+        else if (context.started && game.endFlag && !onceFlag)
+        {
+            game.ReturnEnter();
+            onceFlag = true;
         }
     }
 

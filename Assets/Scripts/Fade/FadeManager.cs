@@ -11,13 +11,12 @@ public class FadeManager : MonoBehaviour
 
     void Awake()
     {
-        if (FadeManager.Instance != null)
+        if (Instance == null)
         {
-            Destroy(gameObject);
-            return;
+            Instance = this;
+            DontDestroyOnLoad(gameObject);            
         }
-        Instance = this;
-        DontDestroyOnLoad(gameObject);
+        else Destroy(gameObject);
     }
     void Start()
     {

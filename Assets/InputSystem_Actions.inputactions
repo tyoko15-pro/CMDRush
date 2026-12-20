@@ -313,6 +313,17 @@
                 },
                 {
                     "name": "",
+                    "id": "5f09c590-bc49-400e-97d9-9a4cd89109dc",
+                    "path": "<Gamepad>/dpad/right",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Gamepad",
+                    "action": "RightButton",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "7210ab46-e0d7-4973-8432-54a4b027382b",
                     "path": "<Keyboard>/a",
                     "interactions": "",
@@ -337,6 +348,17 @@
                     "name": "",
                     "id": "eb45ac2d-a734-43e2-ac68-dd5b7e4ea5b6",
                     "path": "<Gamepad>/buttonWest",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Gamepad",
+                    "action": "LeftButton",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "479b8cdb-d211-455c-8812-0c6d783198c4",
+                    "path": "<Gamepad>/dpad/left",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Gamepad",
@@ -379,6 +401,17 @@
                 },
                 {
                     "name": "",
+                    "id": "d5fb6612-0696-463f-8226-80c3d0438195",
+                    "path": "<Gamepad>/dpad/up",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Gamepad",
+                    "action": "UpButton",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "d109f746-defe-4499-bafb-8776ae4eb4bc",
                     "path": "<Keyboard>/s",
                     "interactions": "",
@@ -403,6 +436,17 @@
                     "name": "",
                     "id": "b269e0ce-e943-4c41-b877-90cdaedd4f68",
                     "path": "<Gamepad>/buttonSouth",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Gamepad",
+                    "action": "DownButton",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "5dd880d7-49cd-4955-8a56-a015dec017f4",
+                    "path": "<Gamepad>/dpad/down",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Gamepad",

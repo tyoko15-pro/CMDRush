@@ -1,9 +1,10 @@
 ﻿using TMPro;
 using UnityEngine;
+using UIAnimator;
 using UnityEngine.UI;
 
 
-public class RegisterManager : UIAnimation
+public class RegisterManager : MonoBehaviour
 {
     public static RegisterManager Instance;
 
@@ -112,15 +113,15 @@ public class RegisterManager : UIAnimation
             else if (selectVector.x == 1)
             {
                 InfoReset();
-                StartSceneManager.Instance.ChangeMenu(StartSceneState.Main);
+                StartSceneManager.Instance.ChangeFadeMenu(StartSceneState.Main);
             }
             else if (selectVector.x == 2)
             {
                 DataManager.Instance.RegisterPlayer(playerName);
-                Expand(completionWindow, 0.1f);
+                UIAnimation.Expand(completionWindow, this, 0.1f);
                 newNameText.text = playerName;
 
-                DelayShrink(completionWindow, 1f, 0.1f);
+                UIAnimation.DelayShrink(completionWindow, this, 1f, 0.1f);
                 InfoReset();
             }
         }

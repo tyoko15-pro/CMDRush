@@ -1,73 +1,76 @@
 using System.Collections;
 using UnityEngine;
 
-public class UIAnimation : MonoBehaviour
+namespace UIAnimator
 {
-    public void Shrink(RectTransform rect, float time)
+    public static class UIAnimation
     {
-        StartCoroutine(ShrinkCoroutine(rect, time));
-    }
-    public void Expand(RectTransform rect, float time)
-    {
-        StartCoroutine(ExpandCoroutine(rect, time));
-    }
-
-    public void DelayShrink(RectTransform rect, float delayTime, float time)
-    {
-        StartCoroutine(DelayShrinkCoroutine(rect, delayTime, time));
-    }
-
-    IEnumerator ShrinkCoroutine(RectTransform rect, float time)
-    {
-        float timer = 0;
-        rect.gameObject.SetActive(true);
-        rect.localScale = Vector3.one;
-        while (timer < time)
+        public static void Shrink(this RectTransform rect, MonoBehaviour runner, float time)
         {
-            timer += Time.deltaTime;
-            float s = Mathf.Lerp(1f, 0f, timer / time);
-            rect.localScale = new Vector3(s, s, s);
-            yield return null;
+            runner.StartCoroutine(ShrinkCoroutine(rect, time));
         }
-        rect.localScale = Vector3.zero;
-        rect.gameObject.SetActive(false);
-    }
-
-    IEnumerator ExpandCoroutine(RectTransform rect, float time)
-    {
-        float timer = 0;
-        rect.gameObject.SetActive(true);
-        rect.localScale = Vector3.zero;
-        while (timer < time)
+        public static void Expand(this RectTransform rect, MonoBehaviour runner, float time)
         {
-            timer += Time.deltaTime;
-            float s = Mathf.Lerp(0f, 1f, timer / time);
-            rect.localScale = new Vector3(s, s, s);
-            yield return null;
+            runner.StartCoroutine(ExpandCoroutine(rect, time));
         }
-        rect.localScale = Vector3.one;
-    }
 
-    IEnumerator DelayShrinkCoroutine(RectTransform rect, float delayTime, float time)
-    {
-        float timer = 0;
-        while (timer < delayTime)
+        public static void DelayShrink(this RectTransform rect, MonoBehaviour runner, float delayTime, float time)
         {
-            timer += Time.deltaTime;
-            yield return null;
+            runner.StartCoroutine(DelayShrinkCoroutine(rect, delayTime, time));
         }
-        timer = 0f;
 
-        rect.gameObject.SetActive(true);
-        rect.localScale = Vector3.one;
-        while (timer < time)
+        static IEnumerator ShrinkCoroutine(RectTransform rect, float time)
         {
-            timer += Time.deltaTime;
-            float s = Mathf.Lerp(1f, 0f, timer / time);
-            rect.localScale = new Vector3(s, s, s);
-            yield return null;
+            float timer = 0;
+            rect.gameObject.SetActive(true);
+            rect.localScale = Vector3.one;
+            while (timer < time)
+            {
+                timer += Time.deltaTime;
+                float s = Mathf.Lerp(1f, 0f, timer / time);
+                rect.localScale = new Vector3(s, s, s);
+                yield return null;
+            }
+            rect.localScale = Vector3.zero;
+            rect.gameObject.SetActive(false);
         }
-        rect.localScale = Vector3.zero;
-        rect.gameObject.SetActive(false);
+
+        static IEnumerator ExpandCoroutine(RectTransform rect, float time)
+        {
+            float timer = 0;
+            rect.gameObject.SetActive(true);
+            rect.localScale = Vector3.zero;
+            while (timer < time)
+            {
+                timer += Time.deltaTime;
+                float s = Mathf.Lerp(0f, 1f, timer / time);
+                rect.localScale = new Vector3(s, s, s);
+                yield return null;
+            }
+            rect.localScale = Vector3.one;
+        }
+
+        static IEnumerator DelayShrinkCoroutine(RectTransform rect, float delayTime, float time)
+        {
+            float timer = 0;
+            while (timer < delayTime)
+            {
+                timer += Time.deltaTime;
+                yield return null;
+            }
+            timer = 0f;
+
+            rect.gameObject.SetActive(true);
+            rect.localScale = Vector3.one;
+            while (timer < time)
+            {
+                timer += Time.deltaTime;
+                float s = Mathf.Lerp(1f, 0f, timer / time);
+                rect.localScale = new Vector3(s, s, s);
+                yield return null;
+            }
+            rect.localScale = Vector3.zero;
+            rect.gameObject.SetActive(false);
+        }
     }
 }

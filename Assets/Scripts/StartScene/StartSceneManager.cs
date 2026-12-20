@@ -1,7 +1,7 @@
-using UnityEngine.SceneManagement;
-using UnityEngine.UI;
-using UnityEngine;
+using System.Collections;
 using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
 
 public enum StartSceneState
 {
@@ -33,6 +33,7 @@ public class StartSceneManager : MonoBehaviour
     // ÉQÅ[ÉÄÉÅÉjÉÖÅ[
     GameObject gameMenu;
     GameObject playMenu;
+    GameObject[] playerInfos = new GameObject[2];
     Image selectModeImage;
     Image selectPlayImage;
     [HideInInspector] public int selectModeNumber = 0;
@@ -87,6 +88,7 @@ public class StartSceneManager : MonoBehaviour
         rankingMenu = ui.transform.GetChild(3).gameObject;
         gameMenu = ui.transform.GetChild(4).gameObject;
         playMenu = gameMenu.transform.GetChild(3).gameObject;
+        for (int i = 0; i < 2; i++) playerInfos[i]  = gameMenu.transform.GetChild(i + 1).gameObject;
         selectModeImage = gameMenu.transform.GetChild(0).GetChild(1).GetComponent<Image>();
         selectPlayImage = gameMenu.transform.GetChild(3).GetChild(4).GetComponent<Image>();
         for (int i = 0; i < 2; i++)
@@ -179,15 +181,15 @@ public class StartSceneManager : MonoBehaviour
     {
         if (selectMainNumber == 0)
         {
-            ChangeMenu(StartSceneState.Register);
+            ChangeFadeMenu(StartSceneState.Register);
         }
         else if (selectMainNumber == 1)
         {
-            ChangeMenu(StartSceneState.Game);
+            ChangeFadeMenu(StartSceneState.Game);
         }
         else if (selectMainNumber == 2)
         {
-            ChangeMenu(StartSceneState.Ranking);
+            ChangeFadeMenu(StartSceneState.Ranking);
         }
     }
 
@@ -196,12 +198,15 @@ public class StartSceneManager : MonoBehaviour
         switch (selectPlayNumber)
         {
             case 0:
+                playerInfos[1].SetActive(false);
+                ChangeFadeMenu(StartSceneState.Kind);
+                break;
             case 1:
-                ChangeMenu(StartSceneState.Kind);
+                ChangeFadeMenu(StartSceneState.Kind);
                 break;
             case 2:
                 ResetGameInfo();
-                ChangeMenu(StartSceneState.Main);
+                ChangeFadeMenu(StartSceneState.Main);
                 break;
         }
     }
@@ -222,10 +227,12 @@ public class StartSceneManager : MonoBehaviour
                 if (selectModeNumber == 0) for (int i = 0; i < 2; i++) GameSetting.Instance.playerNumbers[i] = selectPlayerNumbers[i];  // Playerê›íË
                 else for (int i = 0; i < 2; i++) GameSetting.Instance.playerNumbers[i] = -1;
                 // SceneëJà⁄
-                SceneManager.LoadScene("GameScene");
+                
+                FadeManager.Instance.fade.StartFadeIn(0.5f, LoadGameGameScene);
+                
                 break;
             case 4:
-                ChangeMenu(StartSceneState.Game); 
+                ChangeFadeMenu(StartSceneState.Game); 
                 break;
         }
     }
@@ -284,6 +291,7 @@ public class StartSceneManager : MonoBehaviour
                 rankingMenu.SetActive(false);
                 gameMenu.SetActive(true);
                 playMenu.SetActive(true);
+                for (int i = 0;i < 2; i++) playerInfos[i].SetActive(true);
                 kindMenu.SetActive(false);
                 gameMasterText.gameObject.SetActive(true);
                 state = StartSceneState.Game;
@@ -304,6 +312,18 @@ public class StartSceneManager : MonoBehaviour
         ResetGameInfo();
     }
 
+    public void ChangeFadeMenu(StartSceneState state)
+    {
+        StartCoroutine(ChangeMenuCoroutine(state));
+    }
+    void LoadGameGameScene()
+    {
+        GameSetting.Instance.CreateGameManager();
+    }
+    IEnumerator ChangeMenuCoroutine(StartSceneState state)
+    {
+        yield return FadeManager.Instance.fade.StartFadeFast(0.2f, 0.1f, 0.2f, () => ChangeMenu(state));
+    }
     void ResetMainInfo()
     {
         selectMainNumber = 1;

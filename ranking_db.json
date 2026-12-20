@@ -441,6 +441,11 @@
             "recordID": 242,
             "playerID": 2,
             "playDate": 202612031421
+        },
+        {
+            "recordID": 106,
+            "playerID": 1,
+            "playDate": 202612201720
         }
     ],
     "details": [
@@ -1106,83 +1111,13 @@
         },
         {
             "detailID": 67,
-            "recordID": 409,
+            "recordID": 106,
             "round": 1,
-            "correct": 104,
-            "miss": 0,
-            "score": 0,
-            "avgSpeed": 10.399999618530274,
-            "maxCombo": 104
-        },
-        {
-            "detailID": 68,
-            "recordID": 239,
-            "round": 1,
-            "correct": 97,
-            "miss": 0,
-            "score": 0,
-            "avgSpeed": 9.699999809265137,
-            "maxCombo": 97
-        },
-        {
-            "detailID": 69,
-            "recordID": 410,
-            "round": 1,
-            "correct": 122,
-            "miss": 0,
-            "score": 0,
-            "avgSpeed": 12.199999809265137,
-            "maxCombo": 122
-        },
-        {
-            "detailID": 70,
-            "recordID": 240,
-            "round": 1,
-            "correct": 88,
-            "miss": 0,
-            "score": 0,
-            "avgSpeed": 8.800000190734864,
-            "maxCombo": 88
-        },
-        {
-            "detailID": 71,
-            "recordID": 411,
-            "round": 1,
-            "correct": 121,
-            "miss": 0,
-            "score": 0,
-            "avgSpeed": 12.100000381469727,
-            "maxCombo": 121
-        },
-        {
-            "detailID": 72,
-            "recordID": 241,
-            "round": 1,
-            "correct": 89,
-            "miss": 0,
-            "score": 0,
-            "avgSpeed": 8.899999618530274,
-            "maxCombo": 89
-        },
-        {
-            "detailID": 73,
-            "recordID": 412,
-            "round": 1,
-            "correct": 80,
+            "correct": 0,
             "miss": 1,
-            "score": 6250,
-            "avgSpeed": 8.100000381469727,
-            "maxCombo": 63
-        },
-        {
-            "detailID": 74,
-            "recordID": 242,
-            "round": 1,
-            "correct": 85,
-            "miss": 0,
             "score": 0,
-            "avgSpeed": 8.5,
-            "maxCombo": 85
+            "avgSpeed": 0.0,
+            "maxCombo": 0
         }
     ]
 }

@@ -45,6 +45,11 @@ public class Fade : UnityEngine.UI.Graphic
         material.SetFloat("_Range", 1 - range);
     }
 
+    public void FadeRange(float range)
+    {
+        UpdateFade(range);
+    }
+
     public Coroutine StartFadeFast(float inTime, float delayTime, float outTime, Action action = null)
     {
         StopAllCoroutines(); 
@@ -98,54 +103,20 @@ public class Fade : UnityEngine.UI.Graphic
 
     IEnumerator FadeSceneStartCoroutine(float delayTime, float outTime, Action action = null)
     {
-        float timer = 0f;
-        float a = 0f;
-
         UpdateFade(1f);
-        while (timer < delayTime)
-        {
-            timer += Time.deltaTime;
-            yield return null;
-        }
-        timer = 0f;
-        while (timer < outTime)
-        {
-            timer += Time.deltaTime;
-            a = Mathf.Lerp(1f, 0f, timer / outTime);
-            UpdateFade(a);
-            yield return null;
-        }
+        yield return new WaitForSeconds(delayTime);
+        yield return StartCoroutine(FadeOutCoroutine(0.5f));
         UpdateFade(0f);
         if (action != null) action();
     }
 
     IEnumerator FadeFastCoroutine(float inTime, float delayTime, float outTime, Action action = null)
     {
-        float timer = 0;
-        float a = 0;
-        while (timer < inTime)
-        {
-            timer += Time.deltaTime;
-            a = Mathf.Lerp(0f, 1f, timer / inTime);
-            UpdateFade(a);
-            yield return null;
-        }
+        yield return StartCoroutine(FadeInCoroutine(inTime, null));
         UpdateFade(1f);
         if (action != null) action();
-        timer = 0;
-        while (timer < delayTime)
-        {
-            timer += Time.deltaTime;
-            yield return null;
-        }
-        timer = 0;
-        while (timer < inTime)
-        {
-            timer += Time.deltaTime;
-            a = Mathf.Lerp(1f, 0f, timer / outTime);
-            UpdateFade(a);
-            yield return null;
-        }
+        yield return new WaitForSeconds(delayTime);
+        yield return StartCoroutine(FadeOutCoroutine(outTime, null));
         UpdateFade(0f);
     }
 

@@ -1,10 +1,9 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.Rendering;
 
 public enum NotesType
 {
-    Right, Left, Up, Down
+    Right, Left, Up, Down, All
 }
 
 public class NotesData

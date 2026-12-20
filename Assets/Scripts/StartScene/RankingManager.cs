@@ -167,7 +167,7 @@ public class RankingManager : MonoBehaviour
     public void Enter()
     {
         InfoReset();
-        StartSceneManager.Instance.ChangeMenu(StartSceneState.Main);
+        StartSceneManager.Instance.ChangeFadeMenu(StartSceneState.Main);
     }
 
     void InfoReset()

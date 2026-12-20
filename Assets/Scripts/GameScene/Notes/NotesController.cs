@@ -1,13 +1,17 @@
 using System.Collections.Generic;
+using UnityEngine.InputSystem;
 using System.Collections;
 using UnityEngine.UI;
 using UnityEngine;
 using TMPro;
+using JetBrains.Annotations;
 
 public class NotesController : MonoBehaviour
 {
     // Player情報とコントローラ情報
+    public int controllerNumber;
     public int playerNumber;
+    public Gamepad gamepad;
     ControllerKind controllerKind;
     public ControllerKind ControllerKind
     {
@@ -43,7 +47,7 @@ public class NotesController : MonoBehaviour
     Image countDownImage;
     float currentCountDownImageAmount;
     bool countDownFlag;
-    [SerializeField] float countDownTime;
+    public float countDownTime;
     float countDownTimer;
 
     // 記録        
@@ -57,10 +61,16 @@ public class NotesController : MonoBehaviour
     // ゲーム
     int notesCount;
     int correctAnswnerRate;
-    int totalCorrectAnswner;
+    public int totalCorrectAnswner;
     int addQuestion = 5;
+    int combo;
+    int scoreRate = 1;
 
     bool inputFlag;
+
+    // Challengeモード用限定
+    public bool challengeFlag;
+    public bool stopFlag;
 
     /* Notes生成関連 */
     [SerializeField] float setupTestNotesDelayTime;
@@ -76,9 +86,6 @@ public class NotesController : MonoBehaviour
     // チャンス
     [SerializeField] float chanceTime;
 
-    bool testFlag;
-    bool startFlag;
-
     void Start()
     {
         Init();
@@ -87,22 +94,9 @@ public class NotesController : MonoBehaviour
     void Update()
     {
         UpdateUI();
-        
-        if (GameGeneral.Instance.testFlag)
+
+        if (GameGeneral.Instance.gameFlag && !stopFlag)
         {
-            if (!testFlag)
-            {
-                SetupTestNotes();
-                testFlag = true;
-            }
-        }
-        else if (GameGeneral.Instance.gameFlag)
-        {
-            if (!startFlag)
-            {
-                SetupNotes();
-                startFlag = true;
-            }
             if (inputFlag) CountDown();
         }        
     }
@@ -116,16 +110,17 @@ public class NotesController : MonoBehaviour
         correctAnswerRateText = playerUI.transform.GetChild(4).GetComponent<TextMeshProUGUI>();
         countDownImage = playerUI.transform.GetChild(2).GetChild(1).GetComponent<Image>();
 
-        GameSceneInputManager.Instance.notesControllers[playerNumber] = this;
-        GameGeneral.Instance.notesControllers[playerNumber] = this;
+        GameSceneInputManager.Instance.notesControllers[controllerNumber] = this;
+        GameGeneral.Instance.notesControllers[controllerNumber] = this;
+        playerNumber = GameGeneral.Instance.playerNumbers[controllerNumber];
+        if (GameGeneral.Instance.gameMode == GameMode.Practice) nameText.gameObject.SetActive(false);
 
-        round = 1;
-        totalCorrectAnswner = 5;
+        round = 1;        
     }
 
     void UpdateUI()
     {
-        //nameText.text = $"{DataManager.Instance.db.players[playerNumber].name}";
+        if (GameGeneral.Instance.gameMode == GameMode.Match) nameText.text = $"{DataManager.Instance.db.players[playerNumber].name}";
         roundText.text = $"{round.ToString("00")}";
         scoreText.text = $"{score.ToString("000000")}";
         correctAnswerRateText.text = $"{correctAnswnerRate.ToString("00")} / {totalCorrectAnswner.ToString("00")}";
@@ -135,6 +130,7 @@ public class NotesController : MonoBehaviour
     {
         round++;
         totalCorrectAnswner += addQuestion;
+        scoreRate = 3;
 
         correctAnswnerRate = 0;
         notesCount = 0;
@@ -157,7 +153,7 @@ public class NotesController : MonoBehaviour
                     notesList.RemoveAt(0);
                     for (int n = 0; n < notesList.Count; n++) notesList[n].MoveAnimation(moveTime);
 
-                    if (notesList.Count == 0) GameGeneral.Instance.readyFlags[playerNumber] = true;
+                    if (notesList.Count == 0) GameGeneral.Instance.readyFlags[controllerNumber] = true;
                 }
                 // 不正解
                 else
@@ -167,59 +163,176 @@ public class NotesController : MonoBehaviour
             }
             else if (GameGeneral.Instance.gameFlag) // 本番
             {
-                // 正解
-                if ((int)notesList[0].data.type == i)
+                // 4方向
+                if (challengeFlag)
+                {
+                    // 正解
+                    if ((int)notesList[0].data.type == i)
+                    {
+                        // Notes更新
+                        notesList[0].CorrectAnimation(correctTime);
+                        notesList.RemoveAt(0);
+
+                        // 情報更新
+                        score += 100 * scoreRate;
+                        correct++;
+                        combo++;
+                        if (maxCombo < combo) maxCombo = combo;
+
+                        ResetCountDown();
+                        correctAnswnerRate++;
+                        if (totalCorrectAnswner == correctAnswnerRate) RoundUp();
+                        else if (notesCount < totalCorrectAnswner) AddNotes();
+                        else for (int n = 0; n < notesList.Count; n++) notesList[n].MoveAnimation(moveTime);
+                    }
+                    // 不正解
+                    else
+                    {
+                        // Notes更新
+                        for (int n = 0; n < notesList.Count; n++) notesList[n].IncorrectAnimation();
+                        notesList.Clear();
+
+                        // 情報更新
+                        score -= 50;
+                        scoreRate = 1;
+                        miss++;
+                        if (maxCombo < combo) maxCombo = combo;
+                        combo = 0;
+
+                        ResetCountDown();
+                        correctAnswnerRate = 0;
+                        notesCount = 0;
+
+                        stopFlag = true;
+                    }
+                }
+                else if ((int)notesList[0].data.type != 5)
+                {
+                    // 正解
+                    if ((int)notesList[0].data.type == i)
+                    {
+                        // Notes更新
+                        notesList[0].CorrectAnimation(correctTime);
+                        notesList.RemoveAt(0);
+
+                        // 情報更新
+                        score += 100 * scoreRate;
+                        correct++;
+                        combo++;
+                        if (maxCombo < combo) maxCombo = combo;
+
+                        ResetCountDown();
+                        correctAnswnerRate++;
+                        if (totalCorrectAnswner == correctAnswnerRate) RoundUp();
+                        else if (notesCount < totalCorrectAnswner) AddNotes();
+                        else for (int n = 0; n < notesList.Count; n++) notesList[n].MoveAnimation(moveTime);
+                    }
+                    // 不正解
+                    else
+                    {
+                        // Notes更新
+                        for (int n = 0; n < notesList.Count; n++) notesList[n].IncorrectAnimation();
+                        notesList.Clear();
+                        ResetNotes();
+
+                        // 情報更新
+                        score -= 50;
+                        scoreRate = 1;
+                        miss++;
+                        if (maxCombo < combo) maxCombo = combo;
+                        combo = 0;
+
+                        ResetCountDown();
+                        correctAnswnerRate = 0;
+                        notesCount = 0;
+                    }
+                }
+                // 全方向
+                else
                 {
                     // Notes更新
                     notesList[0].CorrectAnimation(correctTime);
                     notesList.RemoveAt(0);
 
                     // 情報更新
+                    score += 100 * scoreRate;
+                    correct++;
+                    combo++;
+                    if (maxCombo < combo) maxCombo = combo;
+
                     ResetCountDown();
                     correctAnswnerRate++;
                     if (totalCorrectAnswner == correctAnswnerRate) RoundUp();
                     else if (notesCount < totalCorrectAnswner) AddNotes();
-                    else for (int n = 0; n < notesList.Count; n++) notesList[n].MoveAnimation(moveTime);                        
+                    else for (int n = 0; n < notesList.Count; n++) notesList[n].MoveAnimation(moveTime);
                 }
-                // 不正解
-                else
-                {
-                    // Notes更新
-                    for (int n = 0; n < notesList.Count; n++) notesList[n].IncorrectAnimation();
-                    notesList.Clear();
-                    ResetNotes();
 
-                    // 情報更新
-                    ResetCountDown();
-                    correctAnswnerRate = 0;
-                    notesCount = 0;
-                }
+                // avgSpeedの計算
+                avgSpeed = (correct + miss) / (GameGeneral.Instance.limitGameMinute * 60f);
             }
         }
     }
 
     void CountDown()
     {
-        if (countDownTimer > countDownTime)
+        if (challengeFlag)
         {
-            // タイムアウト処理
-            // 情報更新
-            correctAnswnerRate = 0;
-            notesCount = 0;
-            // Notes更新
-            for (int n = 0; n < notesList.Count; n++) notesList[n].IncorrectAnimation();
-            notesList.Clear();
-            ResetNotes();
+            if (countDownTimer > countDownTime)
+            {
+                // タイムアウト処理
+                // Notes更新
+                for (int n = 0; n < notesList.Count; n++) notesList[n].IncorrectAnimation();
+                notesList.Clear();
 
-            countDownImage.fillAmount = 0f;
-            countDownTimer = 0f;
+                // 情報更新
+                score -= 50;
+                scoreRate = 1;
+                miss++;
+                if (maxCombo < combo) maxCombo = combo;
+                combo = 0;
+
+                ResetCountDown();
+                correctAnswnerRate = 0;
+                notesCount = 0;
+
+                stopFlag = true;
+            }
+            else
+            {
+                countDownTimer += Time.deltaTime;
+                float amount = Mathf.Lerp(1f, 0f, countDownTimer / countDownTime);
+                countDownImage.fillAmount = amount;
+            }
         }
         else
         {
-            countDownTimer += Time.deltaTime;
-            float amount = Mathf.Lerp(1f, 0f, countDownTimer / countDownTime);
-            countDownImage.fillAmount = amount;
-            //currentCountDownImageAmount = amount;
+            if (countDownTimer > countDownTime)
+            {
+                // タイムアウト処理
+                // Notes更新
+                for (int n = 0; n < notesList.Count; n++) notesList[n].IncorrectAnimation();
+                notesList.Clear();
+                ResetNotes();
+
+                // 情報更新
+                score -= 50;
+                scoreRate = 1;
+                miss++;
+                if (maxCombo < combo) maxCombo = combo;
+                combo = 0;
+
+                correctAnswnerRate = 0;
+                notesCount = 0;
+                countDownImage.fillAmount = 0f;
+                countDownTimer = 0f;
+                gamepad.SetMotorSpeeds(0f, 0f);
+            }
+            else
+            {
+                countDownTimer += Time.deltaTime;
+                float amount = Mathf.Lerp(1f, 0f, countDownTimer / countDownTime);
+                countDownImage.fillAmount = amount;
+            }
         }
     }
     void ResetCountDown()
@@ -246,18 +359,34 @@ public class NotesController : MonoBehaviour
     // Notes生成
     void InstantiateNotes(int i)
     {
-        GameObject n = Instantiate(notesPrefab, new Vector2(lanePosiX[0], 0f), Quaternion.identity);
-        NotesData d = new NotesData();
-        d.number = 0;
-        d.type = (NotesType)i;
-        //n.GetComponent<Notes>().notesManager = this;
-        n.GetComponent<Notes>().data = d;
-        n.GetComponent<Notes>().sr.sprite = notesSprites[(int)d.type + notesDesignNumber * 4];
-        n.transform.SetParent(transform, true);
-        notesList.Add(n.GetComponent<Notes>());
-        notesList[notesList.Count - 1].SetLanePosiX(lanePosiX);
-        notesList[notesList.Count - 1].currectNumber = 1;
-        notesCount++;
+        if (i != 5)
+        {
+            GameObject n = Instantiate(notesPrefab, new Vector2(lanePosiX[0], 0f), Quaternion.identity);
+            NotesData d = new NotesData();
+            d.number = 0;
+            d.type = (NotesType)i;
+            n.GetComponent<Notes>().data = d;
+            n.GetComponent<Notes>().sr.sprite = notesSprites[(int)d.type + notesDesignNumber * 4];
+            n.transform.SetParent(transform, true);
+            notesList.Add(n.GetComponent<Notes>());
+            notesList[notesList.Count - 1].SetLanePosiX(lanePosiX);
+            notesList[notesList.Count - 1].currectNumber = 1;
+            notesCount++;
+        }
+        else
+        {
+            GameObject n = Instantiate(notesPrefab, new Vector2(lanePosiX[0], 0f), Quaternion.identity);
+            NotesData d = new NotesData();
+            d.number = 0;
+            d.type = (NotesType)i;
+            n.GetComponent<Notes>().data = d;
+            n.GetComponent<Notes>().sr.sprite = notesSprites[16];
+            n.transform.SetParent(transform, true);
+            notesList.Add(n.GetComponent<Notes>());
+            notesList[notesList.Count - 1].SetLanePosiX(lanePosiX);
+            notesList[notesList.Count - 1].currectNumber = 1;
+            notesCount++;
+        }
     }
 
     // Notesテストセットアップ
@@ -360,8 +489,10 @@ public class NotesController : MonoBehaviour
     {
         // 開始
         inputFlag = false;
+        if (gamepad != null) gamepad.SetMotorSpeeds(1f, 1f);
         yield return new WaitForSeconds(incorrectTime);
         SetupNotes();
+        StopController();
         // 終了
     }
 
@@ -372,7 +503,25 @@ public class NotesController : MonoBehaviour
         {
             NotesData d = new NotesData();
             d = notesList[i].data;
+            if ((int)d.type == 5) return;
             notesList[i].sr.sprite = notesSprites[(int)d.type + notesDesignNumber * 4];
         }
+    }
+
+    public void RecordData()
+    {
+        string name = DataManager.Instance.db.players[playerNumber].name;
+        DataManager.Instance.RegisterResult(name, round, correct, miss, score, avgSpeed, maxCombo);
+    }
+
+    // Controller振動
+    void StopController()
+    {
+        if (gamepad != null) gamepad.SetMotorSpeeds(0f, 0f);
+    }
+
+    private void OnDisable()
+    {
+        StopController();
     }
 }

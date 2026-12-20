@@ -168,18 +168,18 @@ public class StartSceneInput : MonoBehaviour
                 }
                 break;
             case StartSceneState.Kind:
-                if (!delayFlag && context.ReadValue<Vector2>().x > 0)
-                {
-                    if (startSceneManager.selectKindNumber <= 3) startSceneManager.selectKindNumber = 4;
-                    else if (startSceneManager.selectKindNumber > 3) startSceneManager.selectKindNumber = 0;
-                    StartCoroutine(Delay(0.1f));
-                }
-                else if (!delayFlag && context.ReadValue<Vector2>().x < 0)
-                {
-                    if (startSceneManager.selectKindNumber <= 3) startSceneManager.selectKindNumber = 4;
-                    else if (startSceneManager.selectKindNumber > 3) startSceneManager.selectKindNumber = 0;
-                    StartCoroutine(Delay(0.1f));
-                }
+                //if (!delayFlag && context.ReadValue<Vector2>().x > 0)
+                //{
+                //    if (startSceneManager.selectKindNumber <= 3) startSceneManager.selectKindNumber = 4;
+                //    else if (startSceneManager.selectKindNumber > 3) startSceneManager.selectKindNumber = 0;
+                //    StartCoroutine(Delay(0.1f));
+                //}
+                //else if (!delayFlag && context.ReadValue<Vector2>().x < 0)
+                //{
+                //    if (startSceneManager.selectKindNumber <= 3) startSceneManager.selectKindNumber = 4;
+                //    else if (startSceneManager.selectKindNumber > 3) startSceneManager.selectKindNumber = 0;
+                //    StartCoroutine(Delay(0.1f));
+                //}
 
                 if (!delayFlag && context.ReadValue<Vector2>().y > 0)
                 {
