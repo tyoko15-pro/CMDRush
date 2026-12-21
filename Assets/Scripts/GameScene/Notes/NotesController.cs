@@ -36,7 +36,7 @@ public class NotesController : MonoBehaviour
     [SerializeField] GameObject notesPrefab;
     [SerializeField] Sprite[] notesSprites;
     public float[] lanePosiX = new float[5];
-    List<Notes> notesList = new List<Notes>();
+    [HideInInspector] List<Notes> notesList = new List<Notes>();
 
     // UI
     [SerializeField] GameObject playerUI;

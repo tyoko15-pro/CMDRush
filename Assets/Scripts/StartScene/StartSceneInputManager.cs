@@ -16,6 +16,7 @@ public class StartSceneInputManager : MonoBehaviour
 {
     public static StartSceneInputManager Instance;
 
+    public StartSceneInput[] startSceneInputs = new StartSceneInput[2];
     [HideInInspector] public int contactPlayerNumber;
 
     [SerializeField] GameObject inputPrefab;
@@ -48,7 +49,9 @@ public class StartSceneInputManager : MonoBehaviour
                 controlScheme: "Gamepad", // InputActionsで設定したスキーム名
                 pairWithDevice: gamepads[0]
             );
+            startSceneInputs[0] = p1.GetComponent<StartSceneInput>();
             p1.GetComponent<StartSceneInput>().playerNumber = 0;
+            p1.GetComponent<StartSceneInput>().gamepad = gamepads[0];
             switch (gamepads[0])
             {
                 case XInputController:
@@ -74,7 +77,9 @@ public class StartSceneInputManager : MonoBehaviour
                 controlScheme: "Gamepad", // InputActionsで設定したスキーム名
                 pairWithDevice: gamepads[1]
             );
+            startSceneInputs[1] = p2.GetComponent<StartSceneInput>();
             p2.GetComponent<StartSceneInput>().playerNumber = 1;
+            p2.GetComponent<StartSceneInput>().gamepad = gamepads[1]; 
             switch (gamepads[1])
             {
                 case XInputController:
@@ -101,6 +106,7 @@ public class StartSceneInputManager : MonoBehaviour
                 controlScheme: "Keyboard&Mouse", // InputActionsで設定したスキーム名
                 pairWithDevice: Keyboard.current
             );
+            startSceneInputs[0] = p1.GetComponent<StartSceneInput>();
             p1.GetComponent<StartSceneInput>().playerNumber = 0;
             controllerKinds[0] = ControllerKind.Keyboard;
             controllerKinds[1] = ControllerKind.Keyboard;

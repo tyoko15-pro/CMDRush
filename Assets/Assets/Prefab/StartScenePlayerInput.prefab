@@ -146,6 +146,58 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: e965dcc3-ce99-4611-8639-63fa067bbc37
     m_ActionName: 'Player/StartSceneChangeName[/DualSenseGamepadHID/leftShoulder,/DualSenseGamepadHID/rightShoulder]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 6211391212996082259}
+        m_TargetAssemblyTypeName: StartSceneInput, Assembly-CSharp
+        m_MethodName: InputReturn
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 3881a365-89c5-4a19-b43a-4e7198371e57
+    m_ActionName: 'Player/StartSceneReturn[/DualSenseGamepadHID/buttonSouth]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: a17a2900-e976-4192-b5a8-0ab92698451d
+    m_ActionName: 'Player/RightButton[/Keyboard/d,/Keyboard/rightArrow,/DualSenseGamepadHID/buttonEast,/DualSenseGamepadHID/dpad/right]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 0fc8d9c1-8694-49f6-a64e-ff1fc39a32cf
+    m_ActionName: 'Player/LeftButton[/Keyboard/a,/Keyboard/leftArrow,/DualSenseGamepadHID/buttonWest,/DualSenseGamepadHID/dpad/left]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 3e1ab518-5646-4f18-8816-73f96dfc7202
+    m_ActionName: 'Player/UpButton[/Keyboard/w,/Keyboard/upArrow,/DualSenseGamepadHID/buttonNorth,/DualSenseGamepadHID/dpad/up]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 2d04d209-d4f0-4b98-8c30-d74fd10d6709
+    m_ActionName: 'Player/DownButton[/Keyboard/s,/Keyboard/downArrow,/DualSenseGamepadHID/buttonSouth,/DualSenseGamepadHID/dpad/down]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 34695456-5702-44ca-bba6-41bcadc5ca43
+    m_ActionName: 'Player/ChangeNotesDesign[/Keyboard/e,/DualSenseGamepadHID/leftStickPress]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 6211391212996082259}
+        m_TargetAssemblyTypeName: StartSceneInput, Assembly-CSharp
+        m_MethodName: InputChangeGameMaster
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 592738bd-bfac-4c08-81ce-beaaebe1fb26
+    m_ActionName: 'Player/StartSceneChangeGameMaster[/Keyboard/w,/Keyboard/upArrow,/Keyboard/s,/Keyboard/downArrow,/Keyboard/a,/Keyboard/leftArrow,/Keyboard/d,/Keyboard/rightArrow,/DualSenseGamepadHID/buttonNorth,/XInputControllerWindows/buttonNorth,/DualSenseGamepadHID/dpad/up,/XInputControllerWindows/dpad/up,/DualSenseGamepadHID/buttonSouth,/XInputControllerWindows/buttonSouth,/DualSenseGamepadHID/dpad/down,/XInputControllerWindows/dpad/down,/DualSenseGamepadHID/buttonWest,/XInputControllerWindows/buttonWest,/DualSenseGamepadHID/dpad/left,/XInputControllerWindows/dpad/left,/DualSenseGamepadHID/buttonEast,/XInputControllerWindows/buttonEast,/DualSenseGamepadHID/dpad/right,/XInputControllerWindows/dpad/right]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Player
@@ -163,3 +215,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 40705f397bdee854e8edb3abff5c56b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StartSceneInput
+  playerNumber: 0
+  inputFlag: 0

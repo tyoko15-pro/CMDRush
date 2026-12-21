@@ -16,6 +16,7 @@ public class Fade : UnityEngine.UI.Graphic
             UpdateFade(fadeRange);
         }
     }
+    public bool fadeFlag;
 
     protected override void Awake()
     {
@@ -62,7 +63,7 @@ public class Fade : UnityEngine.UI.Graphic
     }
 
     public Coroutine StartFadeIn(float time, Action action = null)
-    {
+    {        
         StopAllCoroutines();
         return StartCoroutine(FadeInCoroutine(time, action));
     }
@@ -74,6 +75,7 @@ public class Fade : UnityEngine.UI.Graphic
 
     IEnumerator FadeInCoroutine(float time, Action action)
     {
+        fadeFlag = true;
         float timer = 0;
         float a = 0;
         while (timer < time)
@@ -85,9 +87,11 @@ public class Fade : UnityEngine.UI.Graphic
         }
         UpdateFade(1f);
         if (action != null) action();
+        fadeFlag = false;
     }
     IEnumerator FadeOutCoroutine(float time, Action action = null)
     {
+        fadeFlag = true;
         float timer = 0;
         float a = 0;
         while (timer < time)
@@ -99,6 +103,7 @@ public class Fade : UnityEngine.UI.Graphic
         }
         UpdateFade(0f);
         if (action != null) action();
+        fadeFlag = false;
     }
 
     IEnumerator FadeSceneStartCoroutine(float delayTime, float outTime, Action action = null)

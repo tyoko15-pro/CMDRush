@@ -2,6 +2,7 @@
 using UnityEngine;
 using UIAnimator;
 using UnityEngine.UI;
+using System.Collections;
 
 
 public class RegisterManager : MonoBehaviour
@@ -15,11 +16,18 @@ public class RegisterManager : MonoBehaviour
     string playerName;
     int limitNumber;
 
-    Vector2[,] inputVector = new Vector2[10, 4];
+    Vector2[,] inputPositions = new Vector2[10, 4];
     Image selectImage;
     [HideInInspector] public Vector2 selectVector;
     RectTransform completionWindow;
     TextMeshProUGUI newNameText;
+    TextMeshProUGUI notifyText;
+    [HideInInspector] public bool notifyFlag;
+    [HideInInspector] public bool successFlag;
+
+    int currentX;
+    [HideInInspector] public Vector2 inputVector;
+    bool delayFlag;
 
     private void Awake()
     {
@@ -34,6 +42,17 @@ public class RegisterManager : MonoBehaviour
     void Update()
     {
         SelectImageControl();
+    }
+
+    void Delay()
+    {
+        delayFlag = true;
+        StartCoroutine(DelayCoroutine());
+    }
+    IEnumerator DelayCoroutine()
+    {
+        yield return new WaitForSeconds(0.15f);
+        delayFlag = false;
     }
 
     void Init()
@@ -52,12 +71,13 @@ public class RegisterManager : MonoBehaviour
             for (int x = 0; x < 10; x++)
             {
                 float col = -675f +135f * x;
-                inputVector[x, y] = new Vector2(col, row);
+                inputPositions[x, y] = new Vector2(col, row);
             }
         }
         selectImage = registerUI.transform.GetChild(12).GetComponent<Image>();
         completionWindow = registerUI.transform.GetChild(11).GetComponent<RectTransform>();
-        newNameText = registerUI.transform.GetChild(11).GetChild(3).GetComponent<TextMeshProUGUI>();
+        notifyText = registerUI.transform.GetChild(11).GetChild(3).GetComponent<TextMeshProUGUI>();
+        newNameText = registerUI.transform.GetChild(11).GetChild(4).GetComponent<TextMeshProUGUI>();
         
         // Textを初期化        
         InfoReset();
@@ -65,7 +85,70 @@ public class RegisterManager : MonoBehaviour
 
     void SelectImageControl()
     {
-        if(selectVector.y != 4) selectImage.rectTransform.localPosition = inputVector[(int)selectVector.x, (int)selectVector.y];
+        // 入力受付
+        if (!delayFlag && inputVector.x != 0)
+        {            
+            if (selectVector.y != 4)
+            {
+                if (inputVector.x > 0.5f)
+                {
+                    selectVector.x++;
+                    if (selectVector.x > 9) selectVector.x = 0;
+                    currentX = (int)selectVector.x;
+                    Delay();
+                }
+                else if (inputVector.x < -0.5f)
+                {
+                    selectVector.x--;
+                    if (selectVector.x < 0) selectVector.x = 9;
+                    currentX = (int)selectVector.x; 
+                    Delay();
+                }
+            }
+            else
+            {
+                if (inputVector.x > 0.5f)
+                {
+                    selectVector.x++;
+                    if (selectVector.x > 2) selectVector.x = 0;
+                    Delay();
+                }
+                else if (inputVector.x < -0.5f)
+                {
+                    selectVector.x--;
+                    if (selectVector.x < 0) selectVector.x = 2;
+                    Delay();
+                }                
+            }
+        }
+        if (!delayFlag && inputVector.y != 0)
+        {
+            if (inputVector.y > 0.5f)
+            {
+                if (selectVector.y == 4) selectVector.x = currentX;
+                selectVector.y--;
+                if (selectVector.y < 0)
+                {
+                    selectVector.y = 4;
+                    selectVector.x = 0;
+                }
+                Delay();
+            }
+            else if (inputVector.y < -0.5f)
+            {
+                selectVector.y++;
+                if (selectVector.y == 4) selectVector.x = 0;
+                if (selectVector.y > 4)
+                {
+                    selectVector.y = 0;
+                    selectVector.x = currentX;
+                }
+                Delay();
+            }
+        }
+
+        // 実行
+        if(selectVector.y != 4) selectImage.rectTransform.localPosition = inputPositions[(int)selectVector.x, (int)selectVector.y];
         else
         {
             if (selectVector.x == 0) selectImage.rectTransform.localPosition = new Vector2(-575f, -400f);
@@ -78,8 +161,8 @@ public class RegisterManager : MonoBehaviour
     {
         "ABCDEFGHIJ", // y = 0
         "KLMNOPQRST", // y = 1
-        "UVWXYZ-~!?", // y = 2（Zのあとに記号を配置する例）
-        "0123456789"  // y = 3（x=0〜8が1〜9、x=9が0）
+        "UVWXYZ+-!?", // y = 2
+        "0123456789"  // y = 3
     };
 
     public void Enter()
@@ -117,17 +200,36 @@ public class RegisterManager : MonoBehaviour
             }
             else if (selectVector.x == 2)
             {
-                DataManager.Instance.RegisterPlayer(playerName);
-                UIAnimation.Expand(completionWindow, this, 0.1f);
-                newNameText.text = playerName;
-
-                UIAnimation.DelayShrink(completionWindow, this, 1f, 0.1f);
-                InfoReset();
+                if (limitNumber != 0) RegisterNotify();                
             }
         }
     }
+    public void RegisterNotify()
+    {
+        StartCoroutine(RegisterNotifyCoroutine());
+    }
 
-    void InfoReset()
+    IEnumerator RegisterNotifyCoroutine()
+    {        
+        yield return DataManager.Instance.RegisterPlayer(playerName);
+        // 成功
+        UIAnimation.Expand(completionWindow, this, 0.1f);
+        if (successFlag)
+        {            
+            notifyText.text = $"New Player";
+            newNameText.text = playerName;
+            InfoReset();
+        }
+        // 既存
+        else
+        {
+            notifyText.text = $"Already Registered";
+            newNameText.text = playerName;
+        }
+        UIAnimation.DelayShrink(completionWindow, this, 1f, 0.1f);
+    }
+
+    public void InfoReset()
     {
         for (int i = 0; i < nameTexts.Length; i++)
         {
@@ -136,8 +238,11 @@ public class RegisterManager : MonoBehaviour
         limitText.text = $"0/8";
 
         selectVector = Vector2.zero;
-        selectImage.rectTransform.localPosition = inputVector[0, 0];
+        selectImage.rectTransform.localPosition = inputPositions[0, 0];
         playerName = null;
         limitNumber = 0;
+
+        notifyFlag = false;
+        successFlag = false;
     }
 }

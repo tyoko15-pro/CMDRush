@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
@@ -20,6 +21,9 @@ public class RankingManager : MonoBehaviour
     [HideInInspector] public int selectRankNumber;
     [HideInInspector] public int selectDataNumber;
 
+    [HideInInspector] public Vector2 inputVector;
+    bool delayFlag;
+
     void Awake()
     {
         Instance = this;
@@ -36,6 +40,17 @@ public class RankingManager : MonoBehaviour
     {
         SelectImageControl();
         UpdateUI();
+    }
+
+    void Delay()
+    {
+        delayFlag = true;
+        StartCoroutine(DelayCoroutine());
+    }
+    IEnumerator DelayCoroutine()
+    {
+        yield return new WaitForSeconds(0.15f);
+        delayFlag = false;
     }
 
     void Init()
@@ -157,6 +172,39 @@ public class RankingManager : MonoBehaviour
 
     void SelectImageControl()
     {
+        // ì¸óÕéÛït
+        if (inputVector.x != 0 && selectDataNumber != 10)
+        {
+            if (!delayFlag && inputVector.x > 0.5f)
+            {
+                selectRankNumber++;
+                if (selectRankNumber > 5) selectRankNumber = 0;
+                Delay();
+            }
+            else if (!delayFlag && inputVector.x < -0.5f)
+            {
+                selectRankNumber--;
+                if (selectRankNumber < 0) selectRankNumber = 5;
+                Delay();
+            }
+        }
+        if (inputVector.y != 0)
+        {
+            if (!delayFlag && inputVector.y > 0.5f)
+            {
+                selectDataNumber--;
+                if (selectDataNumber < 0) selectDataNumber = 10;
+                Delay();
+            }
+            else if (!delayFlag && inputVector.y < -0.5f)
+            {
+                selectDataNumber++;
+                if (selectDataNumber > 10) selectDataNumber = 0;
+                Delay();
+            }
+        }
+
+        // é¿çs
         float y = 245f - (60f * selectDataNumber);
 
         RectTransform rect = selectImage.transform.GetComponent<RectTransform>();
@@ -170,7 +218,7 @@ public class RankingManager : MonoBehaviour
         StartSceneManager.Instance.ChangeFadeMenu(StartSceneState.Main);
     }
 
-    void InfoReset()
+    public void InfoReset()
     {
         selectRankNumber = 0;
         selectDataNumber = 0;

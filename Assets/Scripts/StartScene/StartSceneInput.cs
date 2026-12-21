@@ -5,16 +5,16 @@ using UnityEngine;
 public class StartSceneInput : MonoBehaviour
 {
     public int playerNumber;
+    public Gamepad gamepad;
 
     StartSceneManager startSceneManager;
     StartSceneInputManager startSceneInputManager;
     RegisterManager registerManager;
     RankingManager rankingManager;
 
+    public bool inputFlag;
     bool delayFlag;
 
-    // Register用
-    int currentX;
 
     void Start()
     {
@@ -43,163 +43,54 @@ public class StartSceneInput : MonoBehaviour
 
     public void InputLeftStick(InputAction.CallbackContext context)
     {
+        if (FadeManager.Instance.fade.fadeFlag) return;
+
         if (startSceneInputManager.contactPlayerNumber != playerNumber) return;
         switch (startSceneManager.state)
         {
             case StartSceneState.Main:
-                if (!delayFlag && context.ReadValue<Vector2>().x > 0)
-                {
-                    if (startSceneManager.selectMainNumber < 2) startSceneManager.selectMainNumber++;
-                    StartCoroutine(Delay(0.1f));
-                }
-                else if (!delayFlag && context.ReadValue<Vector2>().x < 0)
-                {
-                    if (startSceneManager.selectMainNumber > 0) startSceneManager.selectMainNumber--;
-                    StartCoroutine(Delay(0.1f));
-                }
+                if (context.performed) startSceneManager.inputVector.x = context.ReadValue<Vector2>().x;                
+                else if (context.canceled) startSceneManager.inputVector.x = 0f;
                 break;
             case StartSceneState.Register:
-                if (!delayFlag && context.ReadValue<Vector2>().x > 0)
+                if (context.performed)
                 {
-                    if (registerManager.selectVector.y != 4)
-                    {
-                        if (registerManager.selectVector.x < 9) registerManager.selectVector.x++;
-                        else registerManager.selectVector.x = 0;
-                        currentX = (int)registerManager.selectVector.x;
-                    }
-                    else
-                    {
-                        if (registerManager.selectVector.x < 2) registerManager.selectVector.x++;
-                        else registerManager.selectVector.x = 0;
-                    }
-                    StartCoroutine(Delay(0.1f));
+                    registerManager.inputVector.x = context.ReadValue<Vector2>().x;
+                    registerManager.inputVector.y = context.ReadValue<Vector2>().y;
                 }
-                else if (!delayFlag && context.ReadValue<Vector2>().x < 0)
-                {
-                    if (registerManager.selectVector.y != 4)
-                    {
-                        if (registerManager.selectVector.x > 0) registerManager.selectVector.x--;
-                        else registerManager.selectVector.x = 9;
-                        currentX = (int)registerManager.selectVector.x;
-                    }
-                    else
-                    {
-                        if (registerManager.selectVector.x > 0) registerManager.selectVector.x--;
-                        else registerManager.selectVector.x = 2;
-                    }
-                    StartCoroutine(Delay(0.1f));
-                }
-                
-                if (!delayFlag && context.ReadValue<Vector2>().y > 0)
-                {
-                    if (registerManager.selectVector.y == 4) registerManager.selectVector.x = currentX;
-                    if (registerManager.selectVector.y > 0) registerManager.selectVector.y--;
-                    else
-                    {
-                        registerManager.selectVector.y = 4;
-                        registerManager.selectVector.x = 0;
-                    }
-                    StartCoroutine(Delay(0.1f));
-                }
-                if (!delayFlag && context.ReadValue<Vector2>().y < 0)
-                {
-                    if (registerManager.selectVector.y < 4)
-                    {
-                        registerManager.selectVector.y++;
-                        if (registerManager.selectVector.y == 4) registerManager.selectVector.x = 0;
-                    }
-                    else
-                    {
-                        registerManager.selectVector.x = currentX;
-                        registerManager.selectVector.y = 0;
-                    }
-                    StartCoroutine(Delay(0.1f));
-                }
+                else if (context.canceled) registerManager.inputVector = Vector2.zero;                
                 break;
             case StartSceneState.Ranking:
-                if (!delayFlag && context.ReadValue<Vector2>().x > 0)
+                if (context.performed)
                 {
-                    if (rankingManager.selectRankNumber < 5) rankingManager.selectRankNumber++;
-                    else rankingManager.selectRankNumber = 0;
-                    StartCoroutine(Delay(0.1f));
+                    rankingManager.inputVector.x = context.ReadValue<Vector2>().x;
+                    rankingManager.inputVector.y = context.ReadValue<Vector2>().y;
                 }
-                else if (!delayFlag && context.ReadValue<Vector2>().x < 0)
-                {
-                    if (rankingManager.selectRankNumber > 0) rankingManager.selectRankNumber--;
-                    else rankingManager.selectRankNumber = 5;
-                    StartCoroutine(Delay(0.1f));
-                }
-
-                if (!delayFlag && context.ReadValue<Vector2>().y > 0)
-                {
-                    if (rankingManager.selectDataNumber > 0) rankingManager.selectDataNumber--;
-                    else rankingManager.selectDataNumber = 10;
-                    StartCoroutine(Delay(0.1f));
-                }
-                else if (!delayFlag && context.ReadValue<Vector2>().y < 0)
-                {
-                    if (rankingManager.selectDataNumber < 10) rankingManager.selectDataNumber++;
-                    else rankingManager.selectDataNumber = 0;
-                    StartCoroutine(Delay(0.1f));
-                }
+                else if (context.canceled) rankingManager.inputVector = Vector2.zero;
                 break;
             case StartSceneState.Game:
-
-                if (!delayFlag && context.ReadValue<Vector2>().x > 0)
+                if (context.performed)
                 {
-                    if (startSceneManager.selectPlayNumber < 2) startSceneManager.selectPlayNumber++;
-                    StartCoroutine(Delay(0.1f));
+                    startSceneManager.inputVector.x = context.ReadValue<Vector2>().x;
+                    startSceneManager.inputVector.y = context.ReadValue<Vector2>().y;
                 }
-                else if (!delayFlag && context.ReadValue<Vector2>().x < 0)
-                {
-                    if (startSceneManager.selectPlayNumber > 0) startSceneManager.selectPlayNumber--;
-                    StartCoroutine(Delay(0.1f));
-                }
-
-                if (!delayFlag && context.ReadValue<Vector2>().y > 0)
-                {
-                    if (startSceneManager.selectModeNumber > 0) startSceneManager.selectModeNumber--;
-                    StartCoroutine(Delay(0.1f));
-                }
-                else if (!delayFlag && context.ReadValue<Vector2>().y < 0)
-                {
-                    if (startSceneManager.selectModeNumber < 1) startSceneManager.selectModeNumber++;
-                    StartCoroutine(Delay(0.1f));
-                }
+                else if (context.canceled) startSceneManager.inputVector = Vector2.zero;
                 break;
             case StartSceneState.Kind:
-                //if (!delayFlag && context.ReadValue<Vector2>().x > 0)
-                //{
-                //    if (startSceneManager.selectKindNumber <= 3) startSceneManager.selectKindNumber = 4;
-                //    else if (startSceneManager.selectKindNumber > 3) startSceneManager.selectKindNumber = 0;
-                //    StartCoroutine(Delay(0.1f));
-                //}
-                //else if (!delayFlag && context.ReadValue<Vector2>().x < 0)
-                //{
-                //    if (startSceneManager.selectKindNumber <= 3) startSceneManager.selectKindNumber = 4;
-                //    else if (startSceneManager.selectKindNumber > 3) startSceneManager.selectKindNumber = 0;
-                //    StartCoroutine(Delay(0.1f));
-                //}
-
-                if (!delayFlag && context.ReadValue<Vector2>().y > 0)
+                if (context.performed)
                 {
-                    if (startSceneManager.selectKindNumber > 0) startSceneManager.selectKindNumber--;
-                    else startSceneManager.selectKindNumber = 4;
-                    StartCoroutine(Delay(0.1f));
+                    startSceneManager.inputVector.x = context.ReadValue<Vector2>().x;
+                    startSceneManager.inputVector.y = context.ReadValue<Vector2>().y;
                 }
-                else if (!delayFlag && context.ReadValue<Vector2>().y < 0)
-                {
-                    if (startSceneManager.selectKindNumber < 4) startSceneManager.selectKindNumber++;
-                    else startSceneManager.selectKindNumber = 0;
-                    StartCoroutine(Delay(0.1f));
-                }
+                else if (context.canceled) startSceneManager.inputVector = Vector2.zero;
                 break;
         }
-        
     }
 
     public void InputEnter(InputAction.CallbackContext context)
     {
+        if (FadeManager.Instance.fade.fadeFlag) return;
+
         if (startSceneInputManager.contactPlayerNumber != playerNumber) return;
 
         if (context.started)
@@ -225,41 +116,36 @@ public class StartSceneInput : MonoBehaviour
         }        
     }
 
+    public void InputReturn(InputAction.CallbackContext context)
+    {
+        if (FadeManager.Instance.fade.fadeFlag) return;
+
+        if (startSceneInputManager.contactPlayerNumber != playerNumber) return;
+        
+        if (context.started) startSceneManager.Ruturn();
+    }
     public void InputChangeName(InputAction.CallbackContext context)
     {
-        switch (startSceneManager.state) 
+        if (FadeManager.Instance.fade.fadeFlag) return;
+
+        if (startSceneManager.state == StartSceneState.Game)
         {
-            case StartSceneState.Main:
-            case StartSceneState.Register:
-            case StartSceneState.Ranking:
-            case StartSceneState.Kind:
-                break;
-            case StartSceneState.Game:
-                if (!delayFlag && context.ReadValue<float>() > 0)
-                {
-                    if (startSceneManager.selectPlayerNumbers[playerNumber] < DataManager.Instance.db.players.Count - 1) startSceneManager.selectPlayerNumbers[playerNumber]++;
-                    // Playerが被った場合
-                    int more = (playerNumber == 0) ? 1 : 0;
-                    if (startSceneManager.selectPlayerNumbers[playerNumber] == startSceneManager.selectPlayerNumbers[more])
-                    {
-                        if (startSceneManager.selectPlayerNumbers[playerNumber] + 1 < DataManager.Instance.db.players.Count - 1) startSceneManager.selectPlayerNumbers[playerNumber]++;
-                        else startSceneManager.selectPlayerNumbers[playerNumber]--;
-                    }
-                    StartCoroutine(Delay(0.1f));
-                }
-                else if (!delayFlag && context.ReadValue<float>() < 0)
-                {
-                    if (startSceneManager.selectPlayerNumbers[playerNumber] > 0) startSceneManager.selectPlayerNumbers[playerNumber]--;
-                    // Playerが被った場合
-                    int more = (playerNumber == 0) ? 1 : 0;
-                    if (startSceneManager.selectPlayerNumbers[playerNumber] == startSceneManager.selectPlayerNumbers[more])
-                    {
-                        if (startSceneManager.selectPlayerNumbers[playerNumber] - 1 < DataManager.Instance.db.players.Count - 1) startSceneManager.selectPlayerNumbers[playerNumber]--;
-                        else startSceneManager.selectPlayerNumbers[playerNumber]++;
-                    }
-                    StartCoroutine(Delay(0.1f));
-                }
-                break;
+            if (context.started) startSceneManager.SelectPlayerName(playerNumber, context.ReadValue<float>());
         }
+    }
+
+    public void InputChangeGameMaster(InputAction.CallbackContext context)
+    {
+        // GameMasterの権利を奪取
+        // Command : 右、左、上、下
+        if (startSceneInputManager.contactPlayerNumber == playerNumber) return;
+
+        int i = 0;
+        if (context.ReadValue<Vector2>().x > 0.5f) i = 0;
+        else if (context.ReadValue<Vector2>().x < -0.5f) i = 1;
+        else if (context.ReadValue<Vector2>().y > 0.5f) i = 2;
+        else if (context.ReadValue<Vector2>().y < -0.5f) i = 3;
+
+        if (context.started) startSceneManager.ChangeGameMaster(i);
     }
 }

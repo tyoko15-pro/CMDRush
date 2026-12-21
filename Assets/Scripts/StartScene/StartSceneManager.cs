@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Collections;
 using TMPro;
 using UnityEngine;
@@ -47,6 +48,12 @@ public class StartSceneManager : MonoBehaviour
     [HideInInspector] public int selectKindNumber;
 
     TextMeshProUGUI gameMasterText;
+    [HideInInspector] List<NotesType> changeCMDList = new List<NotesType>();
+    bool gameMasterInputFlag;
+
+    public Vector2 inputVector;
+    bool delayFlag;
+    int currentX;
 
     void Awake()
     {
@@ -108,6 +115,23 @@ public class StartSceneManager : MonoBehaviour
 
     void MainMenuControl()
     {
+        // 入力受付
+        if (!delayFlag && inputVector.x != 0)
+        {
+            if (inputVector.x > 0)
+            {
+                selectMainNumber++;
+                if (selectMainNumber > 2) selectMainNumber = 2;
+            }
+            else if (inputVector.x < 0)
+            {
+                selectMainNumber--;
+                if (selectMainNumber < 0) selectMainNumber = 0;
+            }
+            Delay();
+        }
+
+        // 実行
         if (selectMainNumber == 0)
         {
             RectTransform rect = selectMainImage.GetComponent<RectTransform>();
@@ -123,10 +147,45 @@ public class StartSceneManager : MonoBehaviour
             RectTransform rect = selectMainImage.GetComponent<RectTransform>();
             rect.anchoredPosition = new Vector2(265, rect.anchoredPosition.y);
         }
+
+        // GameMaster
+
     }
 
     void PlayMenuControl()
     {
+        // 入力受付
+        if (!delayFlag && inputVector.x != 0)
+        {
+            if (inputVector.x > 0.5f)
+            {
+                selectPlayNumber++;
+                if (selectPlayNumber > 2) selectPlayNumber = 2;
+                Delay();
+            }
+            else if (inputVector.x < -0.5f)
+            {
+                selectPlayNumber--;
+                if (selectPlayNumber < 0) selectPlayNumber = 0;
+                Delay();
+            }      
+        }
+        if (!delayFlag && inputVector.y != 0)
+        {
+            if (inputVector.y > 0.5f)
+            {
+                selectModeNumber--;
+                if (selectModeNumber < 0) selectModeNumber = 0;
+                Delay();
+            }
+            else if (inputVector.y < -0.5f)
+            {
+                selectModeNumber++;
+                if (selectModeNumber > 1) selectModeNumber = 1;
+                Delay();
+            }
+        }
+
         // Game選択
         RectTransform gameRect = selectPlayImage.GetComponent<RectTransform>();        
         if (selectPlayNumber == 0)
@@ -162,8 +221,77 @@ public class StartSceneManager : MonoBehaviour
         }
     }
 
+    public void SelectPlayerName(int p, float select)
+    {
+        // 入力受付
+        int o = (p == 0) ? 1 : 0;   // 相手
+        if (select > 0)
+        {
+            selectPlayerNumbers[p]++;
+            if (selectPlayerNumbers[p] > DataManager.Instance.db.players.Count -1) selectPlayerNumbers[p] = 0;
+            if (selectPlayerNumbers[p] == selectPlayerNumbers[o])   // 選択が一緒
+            {
+                if (selectPlayerNumbers[p] < DataManager.Instance.db.players.Count - 1) selectPlayerNumbers[p]++;
+                else selectPlayerNumbers[p] --;
+            }
+        }
+        else if (select < 0)
+        {
+            selectPlayerNumbers[p]--;
+            if (selectPlayerNumbers[p] < 0) selectPlayerNumbers[p] = DataManager.Instance.db.players.Count -1;
+            if (selectPlayerNumbers[p] == selectPlayerNumbers[o])   // 選択が一緒
+            {
+                if (selectPlayerNumbers[p] > 0) selectPlayerNumbers[p]--;
+                else selectPlayerNumbers[p] ++;
+            }
+        }
+    }
+
     void KindMenuControl()
     {
+        // 入力受付
+        if (!delayFlag && inputVector.x != 0)
+        {
+            if (inputVector.x > 0.5f)
+            {
+                if (selectKindNumber != 4) selectKindNumber = 4;
+                else
+                {
+                    if (currentX == 4) selectKindNumber = 0;                    
+                    else selectKindNumber = currentX;
+                }
+                Delay();
+            }
+            else if (inputVector.x < -0.5f)
+            {
+                if (selectKindNumber != 4) selectKindNumber = 4;
+                else
+                {
+                    if (currentX == 4) selectKindNumber = 0;
+                    else selectKindNumber = currentX;
+                }
+                Delay();
+            }
+        }
+        if (!delayFlag && inputVector.y != 0)
+        {
+            if (inputVector.y > 0.5f)
+            {
+                selectKindNumber--;
+                if (selectKindNumber < 0) selectKindNumber = 4;
+                currentX = selectKindNumber;
+                Delay();
+            }
+            else if (inputVector.y < -0.5f)
+            {
+                selectKindNumber++;
+                if (selectKindNumber > 4) selectKindNumber = 0;
+                currentX = selectKindNumber;
+                Delay();
+            }
+        }
+
+        // 実行
         RectTransform rect = selectKindImage.GetComponent<RectTransform>();
         if (selectKindNumber < 4)
         {
@@ -233,6 +361,28 @@ public class StartSceneManager : MonoBehaviour
                 break;
             case 4:
                 ChangeFadeMenu(StartSceneState.Game); 
+                break;
+        }
+    }
+
+    public void Ruturn()
+    {
+        switch (state)
+        {
+            case StartSceneState.Register:
+                RegisterManager.Instance.InfoReset();
+                ChangeFadeMenu(StartSceneState.Main);
+                break;
+            case StartSceneState.Ranking:
+                RankingManager.Instance.InfoReset();
+                ChangeFadeMenu(StartSceneState.Main);
+                break;
+            case StartSceneState.Game:
+                ResetGameInfo();
+                ChangeFadeMenu(StartSceneState.Main);
+                break;
+            case StartSceneState.Kind:
+                ChangeFadeMenu(StartSceneState.Game);
                 break;
         }
     }
@@ -324,6 +474,49 @@ public class StartSceneManager : MonoBehaviour
     {
         yield return FadeManager.Instance.fade.StartFadeFast(0.2f, 0.1f, 0.2f, () => ChangeMenu(state));
     }
+    
+    public void ChangeGameMaster(int i)
+    {
+        if (gameMasterInputFlag) return;
+        changeCMDList.Add((NotesType)i);
+
+        // 判定
+        if (changeCMDList.Count == 4)
+        {
+            gameMasterInputFlag = true;
+            bool failure = false;
+            for (int n = 0; n < changeCMDList.Count; n++)
+            {
+                if ((int)changeCMDList[n] != n) failure = true;
+            }
+            // 成功
+            if (!failure)
+            {
+                // GameMaster交代
+                int p = StartSceneInputManager.Instance.contactPlayerNumber = (StartSceneInputManager.Instance.contactPlayerNumber == 0) ? 1 : 0;
+                StartCoroutine(StopGamePad(p, 0.2f));
+                gameMasterText.text = $"Game Master : {p + 1}P";
+            }
+            // 失敗
+            else
+            {
+                // コントローラの振動
+                int p = (StartSceneInputManager.Instance.contactPlayerNumber == 0) ? 1 : 0;
+                StartCoroutine(StopGamePad(p, 3f));
+            }
+            changeCMDList.Clear();
+            changeCMDList = new List<NotesType>();
+        }
+    }
+    
+    IEnumerator StopGamePad(int p, float t)
+    {
+        StartSceneInputManager.Instance.startSceneInputs[p].gamepad.SetMotorSpeeds(1f, 1f);
+        yield return new WaitForSeconds(t);
+        StartSceneInputManager.Instance.startSceneInputs[p].gamepad.SetMotorSpeeds(0f, 0f);
+        gameMasterInputFlag = false;
+    }
+    
     void ResetMainInfo()
     {
         selectMainNumber = 1;
@@ -334,5 +527,16 @@ public class StartSceneManager : MonoBehaviour
         if (state != StartSceneState.Kind && state != StartSceneState.Game) selectModeNumber = 0;
         if (state != StartSceneState.Kind && state != StartSceneState.Game) selectPlayNumber = 0;
         selectKindNumber = 0;
+    }
+
+    void Delay()
+    {
+        delayFlag = true;
+        StartCoroutine(DelayCoroutine());
+    }
+    IEnumerator DelayCoroutine()
+    {
+        yield return new WaitForSeconds(0.2f);
+        delayFlag = false;
     }
 }

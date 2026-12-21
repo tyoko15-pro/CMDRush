@@ -121,6 +121,7 @@ public class DataManager : MonoBehaviour
             playerID = nextPlayerId,
             name = playerName
         };
+        RegisterManager.Instance.successFlag = true;
         db.players.Add(newPlayer);
 
         // プレイヤー登録時点で即座にJSON保存
