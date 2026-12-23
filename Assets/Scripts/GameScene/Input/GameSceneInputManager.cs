@@ -56,6 +56,7 @@ public class GameSceneInputManager : MonoBehaviour
                     controllerKinds[0] = ControllerKind.PlayStaytion;
                     break;
             }
+            p1.GetComponent<GameSceneInput>().playerNumber = 0;
             p1.GetComponent<GameSceneInput>().controllerKind = controllerKinds[0];
             p1.GetComponent<GameSceneInput>().NotesController = notesControllers[0];
             p1.GetComponent<GameSceneInput>().Gamepad = gamepads[0];
@@ -84,6 +85,7 @@ public class GameSceneInputManager : MonoBehaviour
                     controllerKinds[1] = ControllerKind.PlayStaytion;
                     break;
             }
+            p2.GetComponent<GameSceneInput>().playerNumber = 1;
             p2.GetComponent<GameSceneInput>().controllerKind = controllerKinds[1];
             p2.GetComponent<GameSceneInput>().NotesController = notesControllers[1];
             p2.GetComponent<GameSceneInput>().Gamepad = gamepads[1];
@@ -107,6 +109,8 @@ public class GameSceneInputManager : MonoBehaviour
             );
             controllerKinds[0] = ControllerKind.Keyboard;
             controllerKinds[1] = ControllerKind.Keyboard;
+            p1.GetComponent<GameSceneInput>().playerNumber = 0;
+            p2.GetComponent<GameSceneInput>().playerNumber = 1;
             p1.GetComponent<GameSceneInput>().controllerKind = controllerKinds[0];
             p2.GetComponent<GameSceneInput>().controllerKind = controllerKinds[1];
             p1.GetComponent<GameSceneInput>().NotesController = notesControllers[0];

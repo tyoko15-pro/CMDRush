@@ -1,21 +1,20 @@
-﻿using TMPro;
+﻿using System.Collections;
+using UnityEngine.UI;
 using UnityEngine;
 using UIAnimator;
-using UnityEngine.UI;
-using System.Collections;
+using TMPro;
 
-
+/* StartScene内のプレイヤーネーム登録の実装 */
 public class RegisterManager : MonoBehaviour
 {
     public static RegisterManager Instance;
 
+    /* UI */
     [SerializeField] GameObject registerUI;
-
     TextMeshProUGUI[] nameTexts = new TextMeshProUGUI[8];
     TextMeshProUGUI limitText;
     string playerName;
     int limitNumber;
-
     Vector2[,] inputPositions = new Vector2[10, 4];
     Image selectImage;
     [HideInInspector] public Vector2 selectVector;

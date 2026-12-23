@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class GameSceneInput : MonoBehaviour
 {
+    public int playerNumber;
     GameGeneral game;
     Gamepad gamepad;
     public Gamepad Gamepad
@@ -59,6 +60,8 @@ public class GameSceneInput : MonoBehaviour
         }
         else if (context.started && game.endFlag && !onceFlag)
         {
+            if (GameSetting.Instance.contactPlayerNumber != playerNumber) return; 
+
             game.AgainEnter();
             onceFlag = true;
         }
@@ -71,6 +74,8 @@ public class GameSceneInput : MonoBehaviour
         }
         else if (context.started && game.endFlag && !onceFlag)
         {
+            if (GameSetting.Instance.contactPlayerNumber != playerNumber) return;
+
             game.ReturnEnter();
             onceFlag = true;
         }

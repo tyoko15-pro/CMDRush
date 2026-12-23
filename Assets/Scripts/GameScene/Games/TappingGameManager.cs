@@ -24,7 +24,7 @@ public class TappingGameManager : GameGeneral
 
     }
 
-    public override int GetNotesTypeList(int i)
+    public override int GetNotesTypeList(int round, int currect)
     {
         return 5;
     }

@@ -1,51 +1,36 @@
 using UnityEngine.InputSystem;
-using System.Collections;
 using UnityEngine;
 
+/* StartSceneのInput実装 */
 public class StartSceneInput : MonoBehaviour
 {
-    public int playerNumber;
-    public Gamepad gamepad;
+    public int controllerNumber;        // コントローラの番号
+    public Gamepad gamepad;             // コントローラ情報
 
+    /* 各Manager */
     StartSceneManager startSceneManager;
     StartSceneInputManager startSceneInputManager;
     RegisterManager registerManager;
     RankingManager rankingManager;
 
-    public bool inputFlag;
-    bool delayFlag;
-
-
     void Start()
     {
+        // 各Managerを取得
         startSceneManager = StartSceneManager.Instance;
         startSceneInputManager = StartSceneInputManager.Instance;
         registerManager = RegisterManager.Instance;
         rankingManager = RankingManager.Instance;
     }
 
-    void Update()
-    {
-        
-    }
-
-    IEnumerator Delay(float time)
-    {
-        float timer = 0;
-        delayFlag = true;
-        while (timer < time)
-        {
-            timer += Time.deltaTime;
-            yield return null;
-        }
-        delayFlag = false;
-    }
-
+    /// <summary>
+    /// 左スティック入力
+    /// </summary>
+    /// <param name="context"></param>
     public void InputLeftStick(InputAction.CallbackContext context)
     {
         if (FadeManager.Instance.fade.fadeFlag) return;
 
-        if (startSceneInputManager.contactPlayerNumber != playerNumber) return;
+        if (startSceneInputManager.gameMasterControllerNumber != controllerNumber) return;
         switch (startSceneManager.state)
         {
             case StartSceneState.Main:
@@ -86,12 +71,15 @@ public class StartSceneInput : MonoBehaviour
                 break;
         }
     }
-
+    /// <summary>
+    /// 決定入力
+    /// </summary>
+    /// <param name="context"></param>
     public void InputEnter(InputAction.CallbackContext context)
     {
         if (FadeManager.Instance.fade.fadeFlag) return;
 
-        if (startSceneInputManager.contactPlayerNumber != playerNumber) return;
+        if (startSceneInputManager.gameMasterControllerNumber != controllerNumber) return;
 
         if (context.started)
         {
@@ -115,30 +103,40 @@ public class StartSceneInput : MonoBehaviour
             }
         }        
     }
-
+    /// <summary>
+    /// 戻る入力
+    /// </summary>
+    /// <param name="context"></param>
     public void InputReturn(InputAction.CallbackContext context)
     {
         if (FadeManager.Instance.fade.fadeFlag) return;
 
-        if (startSceneInputManager.contactPlayerNumber != playerNumber) return;
+        if (startSceneInputManager.gameMasterControllerNumber != controllerNumber) return;
         
         if (context.started) startSceneManager.Ruturn();
     }
+    /// <summary>
+    /// プレイヤーネーム変更入力
+    /// </summary>
+    /// <param name="context"></param>
     public void InputChangeName(InputAction.CallbackContext context)
     {
         if (FadeManager.Instance.fade.fadeFlag) return;
 
         if (startSceneManager.state == StartSceneState.Game)
         {
-            if (context.started) startSceneManager.SelectPlayerName(playerNumber, context.ReadValue<float>());
+            if (context.started) startSceneManager.SelectPlayerName(controllerNumber, context.ReadValue<float>());
         }
     }
-
+    /// <summary>
+    /// ゲームマスター奪取入力
+    /// </summary>
+    /// <param name="context"></param>
     public void InputChangeGameMaster(InputAction.CallbackContext context)
     {
         // GameMasterの権利を奪取
         // Command : 右、左、上、下
-        if (startSceneInputManager.contactPlayerNumber == playerNumber) return;
+        if (startSceneInputManager.gameMasterControllerNumber == controllerNumber) return;
 
         int i = 0;
         if (context.ReadValue<Vector2>().x > 0.5f) i = 0;

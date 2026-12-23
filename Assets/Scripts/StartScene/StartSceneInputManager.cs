@@ -4,23 +4,25 @@ using UnityEngine.InputSystem.XInput;
 using UnityEngine.InputSystem;
 using UnityEngine;
 
+// コントローラの種類
 public enum ControllerKind
 {
-    Keyboard,
-    Xbox,
-    Nintendo,
-    PlayStaytion,    
+    Keyboard,       // キーボード
+    Xbox,           // Xbox
+    Nintendo,       // 任天堂
+    PlayStaytion,   // プレステ
 }
 
+/* StartScene内の入力スクリプトを生成実装 */
 public class StartSceneInputManager : MonoBehaviour
 {
     public static StartSceneInputManager Instance;
 
-    public StartSceneInput[] startSceneInputs = new StartSceneInput[2];
-    [HideInInspector] public int contactPlayerNumber;
+    public StartSceneInput[] startSceneInputs = new StartSceneInput[2];     // 入力スクリプト
+    [HideInInspector] public int gameMasterControllerNumber;                       // GameMasterのコントローラ番号
 
-    [SerializeField] GameObject inputPrefab;
-    ControllerKind[] controllerKinds = new ControllerKind[2];
+    [SerializeField] GameObject inputPrefab;                    // 入力スクリプトのプレファブ
+    ControllerKind[] controllerKinds = new ControllerKind[2];   // コントローラの種類
 
     void Awake()
     {
@@ -32,11 +34,9 @@ public class StartSceneInputManager : MonoBehaviour
         ConnectionController();
     }
 
-    void Update()
-    {
-        
-    }
-
+    /// <summary>
+    /// 入力スクリプトを生成
+    /// </summary>
     void ConnectionController()
     {
         var gamepads = Gamepad.all;
@@ -50,7 +50,7 @@ public class StartSceneInputManager : MonoBehaviour
                 pairWithDevice: gamepads[0]
             );
             startSceneInputs[0] = p1.GetComponent<StartSceneInput>();
-            p1.GetComponent<StartSceneInput>().playerNumber = 0;
+            p1.GetComponent<StartSceneInput>().controllerNumber = 0;
             p1.GetComponent<StartSceneInput>().gamepad = gamepads[0];
             switch (gamepads[0])
             {
@@ -78,7 +78,7 @@ public class StartSceneInputManager : MonoBehaviour
                 pairWithDevice: gamepads[1]
             );
             startSceneInputs[1] = p2.GetComponent<StartSceneInput>();
-            p2.GetComponent<StartSceneInput>().playerNumber = 1;
+            p2.GetComponent<StartSceneInput>().controllerNumber = 1;
             p2.GetComponent<StartSceneInput>().gamepad = gamepads[1]; 
             switch (gamepads[1])
             {
@@ -107,7 +107,7 @@ public class StartSceneInputManager : MonoBehaviour
                 pairWithDevice: Keyboard.current
             );
             startSceneInputs[0] = p1.GetComponent<StartSceneInput>();
-            p1.GetComponent<StartSceneInput>().playerNumber = 0;
+            p1.GetComponent<StartSceneInput>().controllerNumber = 0;
             controllerKinds[0] = ControllerKind.Keyboard;
             controllerKinds[1] = ControllerKind.Keyboard;
 
@@ -115,6 +115,6 @@ public class StartSceneInputManager : MonoBehaviour
             StartSceneManager.Instance.UpdateControllerImage(1, controllerKinds[1]);
 
             p1.transform.parent = transform;
-        }
+        }   // Test用
     }
 }

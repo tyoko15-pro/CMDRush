@@ -34,6 +34,7 @@ public class GameSetting : MonoBehaviour
     public GameKind gameKind;
     // Player‚Ìİ’è
     public int[] playerNumbers = new int[2];
+    public int contactPlayerNumber;
 
     void Awake()
     {

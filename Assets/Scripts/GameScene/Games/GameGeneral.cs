@@ -21,7 +21,7 @@ public abstract class GameGeneral : MonoBehaviour
     GameObject gameUI;
     TextMeshProUGUI startCountDownText;
     TextMeshProUGUI timerText;
-    GameObject grayout;
+    public GameObject[] grayout = new GameObject[2];
     GameObject resultUI;
     TextMeshProUGUI winnerText;
     TextMeshProUGUI[] roundTexts = new TextMeshProUGUI[2];
@@ -89,9 +89,9 @@ public abstract class GameGeneral : MonoBehaviour
     {
         startCountDownText = gameUI.transform.GetChild(1).GetComponent<TextMeshProUGUI>();
         timerText = gameUI.transform.GetChild(2).GetChild(1).GetComponent<TextMeshProUGUI>();
-        grayout = uis.transform.GetChild(1).GetChild(2).gameObject;
-        if (gamePlay == GamePlay.OnePlay) grayout.SetActive(true);
-        else grayout.SetActive(false);
+        for (int i = 0; i < grayout.Length; i++) grayout[i] = uis.transform.GetChild(1).GetChild(i + 2).gameObject;
+        if (gamePlay == GamePlay.OnePlay) grayout[1].SetActive(true);
+        else grayout[1].SetActive(false);
 
         gameTime = limitGameMinute * 60f;
         float t = Mathf.Max(0, gameTime - gameTimer);
@@ -147,9 +147,10 @@ public abstract class GameGeneral : MonoBehaviour
                 }
                 break;
             case GamePlay.TwoPlay:
-                if (!gameFlag && readyFlags[0] && readyFlags[1])
+                if (testFlag && readyFlags[0] && readyFlags[1])
                 {
-                    gameFlag = true;
+                    testFlag = false;
+                    StartCountDown();
                     for (int i = 0; i < 2; i++) notesControllers[i].SetupNotes();
                 }
                 else if (gameFlag)
@@ -176,7 +177,7 @@ public abstract class GameGeneral : MonoBehaviour
 
     public abstract void CreateNotesTypeList();
 
-    public abstract int GetNotesTypeList(int i);
+    public abstract int GetNotesTypeList(int round, int correct);
 
     public void StartDelay()
     {

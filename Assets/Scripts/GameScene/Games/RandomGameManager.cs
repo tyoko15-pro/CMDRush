@@ -28,7 +28,7 @@ public class RandomGameManager : GameGeneral
 
     }
 
-    public override int GetNotesTypeList(int i)
+    public override int GetNotesTypeList(int round, int currect)
     {
         return UnityEngine.Random.Range(0, 4);
     }

@@ -1,59 +1,65 @@
 using System.Collections.Generic;
 using System.Collections;
-using TMPro;
-using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine;
+using TMPro;
 
+/* StartSceneのステート */
 public enum StartSceneState
 {
-    Main,
-    Register,
-    Ranking,
-    Game,
-    Kind
+    Main,           // 最初のメニュー画面
+    Register,       // プレイヤーネーム登録画面
+    Ranking,        // ランキング画面
+    Game,           // ゲームモード選択メニュー画面
+    Kind            // ゲーム種類選択メニュー画面
 }
 
+
+/* StartScene内の実装 */
 public class StartSceneManager : MonoBehaviour
 {
     public static StartSceneManager Instance;
-    public StartSceneState state;
+    public StartSceneState state;       // 現在の進行
+    
     // メニュー
     [SerializeField] GameObject ui;
 
-    // メインメニュー
-    GameObject mainMenu;
-    Image selectMainImage;
-    [HideInInspector] public int selectMainNumber = 1;
+    /* メインメニュー */
+    GameObject mainMenu;                                // メインメニュー
+    Image selectMainImage;                              // メインメニューの選択Image
+    [HideInInspector] public int selectMainNumber = 1;  // メインメニューの選択
     
-    // 登録メニュー
-    GameObject registerMenu;
+    /* 登録メニュー */
+    GameObject registerMenu;                            // 登録メニュー
 
     // ランキングメニュー
-    GameObject rankingMenu;
+    GameObject rankingMenu;                             // ランキングメニュー
 
-    // ゲームメニュー
-    GameObject gameMenu;
-    GameObject playMenu;
-    GameObject[] playerInfos = new GameObject[2];
-    Image selectModeImage;
-    Image selectPlayImage;
-    [HideInInspector] public int selectModeNumber = 0;
-    [HideInInspector] public int selectPlayNumber = 0;
-    Image[] inputImages = new Image[2];
-    [SerializeField] Sprite[] inputSprites;
-    TextMeshProUGUI[] playerNameTexts = new TextMeshProUGUI[2];
-    [HideInInspector] public int[] selectPlayerNumbers = new int[2];
-    GameObject kindMenu;
-    Image selectKindImage;
-    [HideInInspector] public int selectKindNumber;
+    /* ゲームメニュー */
+    GameObject gameMenu;                                // ゲームメニュー
+    GameObject playMenu;                                // ゲームモード選択メニュー
+    GameObject[] playerInfos = new GameObject[2];       // プレイヤーの情報
+    Image selectModeImage;                              // ゲームモードの選択矢印
+    Image selectPlayImage;                              // ゲームモードの選択矢印
+    [HideInInspector] public int selectModeNumber = 0;  // ゲームモードの選択
+    [HideInInspector] public int selectPlayNumber = 0;  // ゲームモードの選択
+    Image[] inputImages = new Image[2];                 // コントローラのImage
+    [SerializeField] Sprite[] inputSprites;             // コントローラのデザイン
+    TextMeshProUGUI[] playerNameTexts = new TextMeshProUGUI[2];         // プレイヤーネームText
+    [HideInInspector] public int[] selectPlayerNumbers = new int[2];    // 選択しているプレイヤー
+    GameObject kindMenu;                                // ゲーム種類選択メニュー
+    Image selectKindImage;                              // ゲーム種類の選択矢印
+    [HideInInspector] public int selectKindNumber;      // ゲーム種類の選択
 
-    TextMeshProUGUI gameMasterText;
-    [HideInInspector] List<NotesType> changeCMDList = new List<NotesType>();
-    bool gameMasterInputFlag;
+    /* ゲーム選択の主導権 */
+    TextMeshProUGUI gameMasterText;                     // ゲームマスターText
+    [HideInInspector] List<NotesType> changeCMDList = new List<NotesType>();    // 乗っ取りコマンド
+    bool gameMasterInputFlag;                           // 入力許可
 
-    public Vector2 inputVector;
-    bool delayFlag;
-    int currentX;
+    /* 入力 */
+    public Vector2 inputVector;                         // 入力
+    bool delayFlag;                                     // 入力遅延
+    int currentX;                                       // 選択現在位置記録用
 
     void Awake()
     {
@@ -63,29 +69,32 @@ public class StartSceneManager : MonoBehaviour
     void Start()
     {
         Init();
-        ChangeMenu(state);
+        ChangeMenu(state);      // 画面を表示
     }
 
     void Update()
     {
         switch (state) 
         {
-            case StartSceneState.Main:
+            case StartSceneState.Main:          // メインメニュー
                 MainMenuControl();
                 break;
-            case StartSceneState.Register:
+            case StartSceneState.Register:      // 登録画面
                 break;
-            case StartSceneState.Ranking:
+            case StartSceneState.Ranking:       // ランキング画面
                 break;
-            case StartSceneState.Game:
+            case StartSceneState.Game:          // ゲーム選択メニュー
                 PlayMenuControl();
                 break;
-            case StartSceneState.Kind:
+            case StartSceneState.Kind:          // ゲーム種類選択メニュー
                 KindMenuControl();
                 break;
         }
     }
 
+    /// <summary>
+    /// 初期化
+    /// </summary>
     void Init()
     {
         // 取得
@@ -113,6 +122,9 @@ public class StartSceneManager : MonoBehaviour
         gameMasterText.text = $"Game Master : 1P";
     }
 
+    /// <summary>
+    /// メインメニューの操作
+    /// </summary>
     void MainMenuControl()
     {
         // 入力受付
@@ -152,6 +164,9 @@ public class StartSceneManager : MonoBehaviour
 
     }
 
+    /// <summary>
+    /// ゲームモードメニューの操作
+    /// </summary>
     void PlayMenuControl()
     {
         // 入力受付
@@ -221,6 +236,11 @@ public class StartSceneManager : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// プレイヤーネームの選択
+    /// </summary>
+    /// <param name="p"></param>
+    /// <param name="select"></param>
     public void SelectPlayerName(int p, float select)
     {
         // 入力受付
@@ -247,6 +267,9 @@ public class StartSceneManager : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// ゲーム種類メニューの操作
+    /// </summary>
     void KindMenuControl()
     {
         // 入力受付
@@ -304,41 +327,50 @@ public class StartSceneManager : MonoBehaviour
             rect.localPosition = new Vector2(100f, y);
         }
     }
-
+    
+    /// <summary>
+    /// メインメニューの決定
+    /// </summary>
     public void MainMenuEnter()
     {
-        if (selectMainNumber == 0)
+        switch (selectMainNumber)
         {
-            ChangeFadeMenu(StartSceneState.Register);
-        }
-        else if (selectMainNumber == 1)
-        {
-            ChangeFadeMenu(StartSceneState.Game);
-        }
-        else if (selectMainNumber == 2)
-        {
-            ChangeFadeMenu(StartSceneState.Ranking);
+            case 0:         // 登録画面へ
+                ChangeFadeMenu(StartSceneState.Register);
+                break;
+            case 1:         // ゲームモード選択メインへ
+                ChangeFadeMenu(StartSceneState.Game);
+                break;
+            case 2:         // ランキング画面へ
+                ChangeFadeMenu(StartSceneState.Ranking);
+                break;
         }
     }
 
+    /// <summary>
+    /// ゲームモード選択メニュー
+    /// </summary>
     public void PlayMenuEnter()
     {
         switch (selectPlayNumber)
         {
-            case 0:
+            case 0:         // OnePlayモード
                 playerInfos[1].SetActive(false);
                 ChangeFadeMenu(StartSceneState.Kind);
                 break;
-            case 1:
+            case 1:         // TwoPlayモード
                 ChangeFadeMenu(StartSceneState.Kind);
                 break;
-            case 2:
+            case 2:         // 戻る
                 ResetGameInfo();
                 ChangeFadeMenu(StartSceneState.Main);
                 break;
         }
     }
 
+    /// <summary>
+    /// ゲーム種類選択メニュー
+    /// </summary>
     public void KindMenuEnter()
     {
         switch (selectKindNumber)
@@ -346,25 +378,30 @@ public class StartSceneManager : MonoBehaviour
             case 0:
             case 1:
             case 2:
-            case 3:
+            case 3:         // GameSceneへ
                 // Gameの設定
                 GameSetting.Instance.gamePlay = (selectPlayNumber == 0) ? GamePlay.OnePlay : GamePlay.TwoPlay;          // Play設定
                 GameSetting.Instance.gameMode = (selectModeNumber == 0) ? GameMode.Match : GameMode.Practice;           // Mode設定
                 GameSetting.Instance.gameKind = (GameKind)selectKindNumber;                                             // Kind設定
+                GameSetting.Instance.contactPlayerNumber = StartSceneInputManager.Instance.gameMasterControllerNumber;         // GameMaster設定
+
                 // Playerの設定
                 if (selectModeNumber == 0) for (int i = 0; i < 2; i++) GameSetting.Instance.playerNumbers[i] = selectPlayerNumbers[i];  // Player設定
                 else for (int i = 0; i < 2; i++) GameSetting.Instance.playerNumbers[i] = -1;
-                // Scene遷移
                 
+                // Scene遷移                
                 FadeManager.Instance.fade.StartFadeIn(0.5f, LoadGameGameScene);
                 
                 break;
-            case 4:
+            case 4:         // 戻る
                 ChangeFadeMenu(StartSceneState.Game); 
                 break;
         }
     }
 
+    /// <summary>
+    /// 戻るボタンの実装
+    /// </summary>
     public void Ruturn()
     {
         switch (state)
@@ -387,26 +424,35 @@ public class StartSceneManager : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// コントローラのImageを操作
+    /// </summary>
+    /// <param name="i"></param>
+    /// <param name="kind"></param>
     public void UpdateControllerImage(int i, ControllerKind kind)
     {
         switch (kind) 
         {
-            case ControllerKind.Keyboard:
+            case ControllerKind.Keyboard:           // キーボード
                 if (i == 0) inputImages[0].sprite = inputSprites[0];
                 if (i == 1) inputImages[1].sprite = inputSprites[4];
                 break;
-            case ControllerKind.Xbox:
+            case ControllerKind.Xbox:               // Xbox
                 inputImages[i].sprite = inputSprites[1];
                 break;
-            case ControllerKind.Nintendo:
+            case ControllerKind.Nintendo:           // Nintendo
                 inputImages[i].sprite = inputSprites[2];
                 break;
-            case ControllerKind.PlayStaytion:
+            case ControllerKind.PlayStaytion:       // PlayStaytion
                 inputImages[i].sprite = inputSprites[3];
                 break;
         }
     }
 
+    /// <summary>
+    /// 画面を変更
+    /// </summary>
+    /// <param name="s"></param>
     public void ChangeMenu(StartSceneState s)
     {
         switch (s)
@@ -462,6 +508,10 @@ public class StartSceneManager : MonoBehaviour
         ResetGameInfo();
     }
 
+    /// <summary>
+    /// シーン遷移前にフェード
+    /// </summary>
+    /// <param name="state"></param>
     public void ChangeFadeMenu(StartSceneState state)
     {
         StartCoroutine(ChangeMenuCoroutine(state));
@@ -470,11 +520,21 @@ public class StartSceneManager : MonoBehaviour
     {
         GameSetting.Instance.CreateGameManager();
     }
+    
+    /// <summary>
+    /// StartScene内フェード遷移
+    /// </summary>
+    /// <param name="state"></param>
+    /// <returns></returns>
     IEnumerator ChangeMenuCoroutine(StartSceneState state)
     {
         yield return FadeManager.Instance.fade.StartFadeFast(0.2f, 0.1f, 0.2f, () => ChangeMenu(state));
     }
     
+    /// <summary>
+    /// ゲームマスターの奪取操作
+    /// </summary>
+    /// <param name="i"></param>
     public void ChangeGameMaster(int i)
     {
         if (gameMasterInputFlag) return;
@@ -493,7 +553,7 @@ public class StartSceneManager : MonoBehaviour
             if (!failure)
             {
                 // GameMaster交代
-                int p = StartSceneInputManager.Instance.contactPlayerNumber = (StartSceneInputManager.Instance.contactPlayerNumber == 0) ? 1 : 0;
+                int p = StartSceneInputManager.Instance.gameMasterControllerNumber = (StartSceneInputManager.Instance.gameMasterControllerNumber == 0) ? 1 : 0;
                 StartCoroutine(StopGamePad(p, 0.2f));
                 gameMasterText.text = $"Game Master : {p + 1}P";
             }
@@ -501,7 +561,7 @@ public class StartSceneManager : MonoBehaviour
             else
             {
                 // コントローラの振動
-                int p = (StartSceneInputManager.Instance.contactPlayerNumber == 0) ? 1 : 0;
+                int p = (StartSceneInputManager.Instance.gameMasterControllerNumber == 0) ? 1 : 0;
                 StartCoroutine(StopGamePad(p, 3f));
             }
             changeCMDList.Clear();
@@ -509,6 +569,12 @@ public class StartSceneManager : MonoBehaviour
         }
     }
     
+    /// <summary>
+    /// コントローラの振動を停止
+    /// </summary>
+    /// <param name="p"></param>
+    /// <param name="t"></param>
+    /// <returns></returns>
     IEnumerator StopGamePad(int p, float t)
     {
         StartSceneInputManager.Instance.startSceneInputs[p].gamepad.SetMotorSpeeds(1f, 1f);
@@ -517,11 +583,17 @@ public class StartSceneManager : MonoBehaviour
         gameMasterInputFlag = false;
     }
     
+    /// <summary>
+    /// メインメニューの情報をリセット
+    /// </summary>
     void ResetMainInfo()
     {
         selectMainNumber = 1;
     }
 
+    /// <summary>
+    /// ゲーム選択メニューの情報をリセット
+    /// </summary>
     void ResetGameInfo()
     {
         if (state != StartSceneState.Kind && state != StartSceneState.Game) selectModeNumber = 0;
@@ -529,6 +601,9 @@ public class StartSceneManager : MonoBehaviour
         selectKindNumber = 0;
     }
 
+    /// <summary>
+    /// 遅延発動
+    /// </summary>
     void Delay()
     {
         delayFlag = true;

@@ -4,7 +4,6 @@ using System.Collections;
 using UnityEngine.UI;
 using UnityEngine;
 using TMPro;
-using JetBrains.Annotations;
 
 public class NotesController : MonoBehaviour
 {
@@ -203,6 +202,7 @@ public class NotesController : MonoBehaviour
                         correctAnswnerRate = 0;
                         notesCount = 0;
 
+                        GameGeneral.Instance.grayout[controllerNumber].SetActive(true);
                         stopFlag = true;
                     }
                 }
@@ -295,6 +295,7 @@ public class NotesController : MonoBehaviour
                 correctAnswnerRate = 0;
                 notesCount = 0;
 
+                GameGeneral.Instance.grayout[controllerNumber].SetActive(true);
                 stopFlag = true;
             }
             else
@@ -435,7 +436,7 @@ public class NotesController : MonoBehaviour
         while (count < 5)
         {
             // ¶¬
-            InstantiateNotes(GameGeneral.Instance.GetNotesTypeList(count));
+            InstantiateNotes(GameGeneral.Instance.GetNotesTypeList(round, count));
             yield return StartCoroutine(notesList[count].GenerateAnimationCoroutine(generateTime));
 
             // ’x‰„            
@@ -464,8 +465,8 @@ public class NotesController : MonoBehaviour
     {
         // ŠJŽn
         inputFlag = false;
-        int current = (round - 1) * 5 + correctAnswnerRate;
-        InstantiateNotes(GameGeneral.Instance.GetNotesTypeList(current));
+        int current = (round - 1) * 5 + correctAnswnerRate;        
+        InstantiateNotes(GameGeneral.Instance.GetNotesTypeList(round, correctAnswnerRate));
         yield return StartCoroutine(notesList[notesList.Count - 1].GenerateAnimationCoroutine(generateTime));
 
         // ˆÚ“®

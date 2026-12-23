@@ -1,26 +1,29 @@
-using System.Collections;
 using System.Collections.Generic;
+using System.Collections;
+using UnityEngine.UI;
+using UnityEngine;
 using System.Linq;
 using TMPro;
-using UnityEngine;
-using UnityEngine.UI;
 
+/* StartScene内のランキング実装 */
 public class RankingManager : MonoBehaviour
 {
     public static RankingManager Instance;
     GameDatabase db;
 
+    /* UI */
     [SerializeField] GameObject rankingUI;
     TextMeshProUGUI unitText;
     TextMeshProUGUI[] nameTexts = new TextMeshProUGUI[10];
     TextMeshProUGUI[] contentTexts = new TextMeshProUGUI[10];
     TextMeshProUGUI[] detailTexts = new TextMeshProUGUI[8];
-
     Image selectImage;
 
+    /* 入力情報 */
     [HideInInspector] public int selectRankNumber;
     [HideInInspector] public int selectDataNumber;
 
+    /* 入力 */
     [HideInInspector] public Vector2 inputVector;
     bool delayFlag;
 
@@ -42,17 +45,9 @@ public class RankingManager : MonoBehaviour
         UpdateUI();
     }
 
-    void Delay()
-    {
-        delayFlag = true;
-        StartCoroutine(DelayCoroutine());
-    }
-    IEnumerator DelayCoroutine()
-    {
-        yield return new WaitForSeconds(0.15f);
-        delayFlag = false;
-    }
-
+    /// <summary>
+    /// 初期化
+    /// </summary>
     void Init()
     {
         unitText = rankingUI.transform.GetChild(2).GetChild(1).GetComponent<TextMeshProUGUI>();
@@ -170,6 +165,9 @@ public class RankingManager : MonoBehaviour
         detailTexts[7].text = $"{detail.maxCombo}";     // maxCombo
     }
 
+    /// <summary>
+    /// 選択Imageの操作
+    /// </summary>
     void SelectImageControl()
     {
         // 入力受付
@@ -212,15 +210,36 @@ public class RankingManager : MonoBehaviour
         else rect.localPosition = new Vector3(875f, -450f, 0f);
     }
 
+    /// <summary>
+    /// 決定
+    /// </summary>
     public void Enter()
     {
         InfoReset();
         StartSceneManager.Instance.ChangeFadeMenu(StartSceneState.Main);
     }
 
+    /// <summary>
+    /// 情報をリセット
+    /// </summary>
     public void InfoReset()
     {
         selectRankNumber = 0;
         selectDataNumber = 0;
     }
+
+    /// <summary>
+    /// 遅延
+    /// </summary>
+    void Delay()
+    {
+        delayFlag = true;
+        StartCoroutine(DelayCoroutine());
+    }
+    IEnumerator DelayCoroutine()
+    {
+        yield return new WaitForSeconds(0.15f);
+        delayFlag = false;
+    }
+
 }

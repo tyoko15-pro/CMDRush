@@ -1,8 +1,8 @@
-using System;
 using System.Collections.Generic;
-using System.IO;
-using System.Linq;
 using UnityEngine;
+using System.Linq;
+using System.IO;
+using System;
 
 [System.Serializable]
 public class GameDatabase
@@ -37,6 +37,7 @@ public class DetailTable
     public int maxCombo;
 }
 
+/* ゲームプレイデータの保存を実装 */
 public class DataManager : MonoBehaviour
 {
     public static DataManager Instance;

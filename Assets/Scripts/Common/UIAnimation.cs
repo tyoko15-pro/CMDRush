@@ -1,19 +1,23 @@
 using System.Collections;
 using UnityEngine;
 
+/* UIƒAƒjƒ[ƒVƒ‡ƒ“‚ÌÀ‘• */
 namespace UIAnimator
 {
     public static class UIAnimation
     {
+        // k¬
         public static void Shrink(this RectTransform rect, MonoBehaviour runner, float time)
         {
             runner.StartCoroutine(ShrinkCoroutine(rect, time));
         }
+        // Šg‘å
         public static void Expand(this RectTransform rect, MonoBehaviour runner, float time)
         {
             runner.StartCoroutine(ExpandCoroutine(rect, time));
         }
 
+        // ’x‰„Œãk¬
         public static void DelayShrink(this RectTransform rect, MonoBehaviour runner, float delayTime, float time)
         {
             runner.StartCoroutine(DelayShrinkCoroutine(rect, delayTime, time));

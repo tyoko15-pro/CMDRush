@@ -30,8 +30,9 @@ public class ChallengeGameManager : GameGeneral
         }
     }
 
-    public override int GetNotesTypeList(int i)
+    public override int GetNotesTypeList(int round, int currect)
     {
+        int i = ((round - 1) * 5) + currect;
         return (int)notesTypeList[i];
     }
 }
