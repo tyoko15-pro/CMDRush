@@ -218,11 +218,11 @@ public abstract class GameGeneral : MonoBehaviour
 
             DisplayResultUI();
             // DataManager‚É‹L˜^
-            //if (gameMode == GameMode.Match)
-            //{
-            //    if (gamePlay == GamePlay.OnePlay) notesControllers[0].RecordData();
-            //    else for (int i = 0; i < 2; i++) notesControllers[i].RecordData();
-            //}
+            if (gameMode == GameMode.Match)
+            {
+                if (gamePlay == GamePlay.OnePlay) notesControllers[0].RecordData();
+                else for (int i = 0; i < 2; i++) notesControllers[i].RecordData();
+            }
             gameFlag = false;
             StartEndDelay();
         }

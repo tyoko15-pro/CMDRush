@@ -27,6 +27,8 @@ public class RankingManager : MonoBehaviour
     [HideInInspector] public Vector2 inputVector;
     bool delayFlag;
 
+    public bool displayFlag;
+
     void Awake()
     {
         Instance = this;
@@ -35,6 +37,7 @@ public class RankingManager : MonoBehaviour
     void Start()
     {
         db = DataManager.Instance.db;
+        if (db.details.Count == 0) displayFlag = true;
         Init();
         UpdateUI();
     }
@@ -66,6 +69,8 @@ public class RankingManager : MonoBehaviour
 
     void UpdateUI()
     {
+        if (displayFlag) return;
+
         List<DetailTable> sortedDetails = db.details.OrderByDescending(d => d.score).ToList();
         string unit = null;
         switch (selectRankNumber)

@@ -183,7 +183,10 @@ public class StartSceneManager : MonoBehaviour
                 selectPlayNumber--;
                 if (selectPlayNumber < 0) selectPlayNumber = 0;
                 Delay();
-            }      
+            }
+            // 登録されたPlayerが2人より少ない場合
+            if (DataManager.Instance.db.players.Count < 2 && selectPlayNumber == 1) selectModeNumber = 1; 
+
         }
         if (!delayFlag && inputVector.y != 0)
         {
@@ -194,7 +197,7 @@ public class StartSceneManager : MonoBehaviour
                 Delay();
             }
             else if (inputVector.y < -0.5f)
-            {
+            {                
                 selectModeNumber++;
                 if (selectModeNumber > 1) selectModeNumber = 1;
                 Delay();
@@ -217,6 +220,9 @@ public class StartSceneManager : MonoBehaviour
         }
 
         // Mode選択
+        if (DataManager.Instance.db.players.Count == 0 ||
+            (selectPlayNumber == 1 && DataManager.Instance.db.players.Count == 1)) selectModeNumber = 1;
+
         RectTransform modeRect = selectModeImage.GetComponent<RectTransform>();
         if (selectModeNumber == 0)
         {
@@ -230,9 +236,14 @@ public class StartSceneManager : MonoBehaviour
         }
 
         // Player選択
-        for (int i = 0; i < selectPlayerNumbers.Length; i++)
+        if (DataManager.Instance.db.players.Count >= 2)
         {
-            playerNameTexts[i].text = DataManager.Instance.db.players[selectPlayerNumbers[i]].name;
+            for (int i = 0; i < selectPlayerNumbers.Length; i++) playerNameTexts[i].text = DataManager.Instance.db.players[selectPlayerNumbers[i]].name;
+        }
+        else if (DataManager.Instance.db.players.Count == 1)
+        {
+            playerNameTexts[0].text = DataManager.Instance.db.players[selectPlayerNumbers[0]].name;
+            playerNameTexts[1].text = $"";
         }
     }
 
@@ -342,6 +353,7 @@ public class StartSceneManager : MonoBehaviour
                 ChangeFadeMenu(StartSceneState.Game);
                 break;
             case 2:         // ランキング画面へ
+                if (RankingManager.Instance.displayFlag) return;
                 ChangeFadeMenu(StartSceneState.Ranking);
                 break;
         }
