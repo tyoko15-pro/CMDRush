@@ -210,6 +210,7 @@ public class RankingManager : MonoBehaviour
         else rect.localPosition = new Vector3(875f, -450f, 0f);
     }
 
+
     /// <summary>
     /// Œˆ’è
     /// </summary>

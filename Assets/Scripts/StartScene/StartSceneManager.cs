@@ -407,8 +407,12 @@ public class StartSceneManager : MonoBehaviour
         switch (state)
         {
             case StartSceneState.Register:
-                RegisterManager.Instance.InfoReset();
-                ChangeFadeMenu(StartSceneState.Main);
+                if (RegisterManager.Instance.returnFlag)
+                {
+                    RegisterManager.Instance.InfoReset();
+                    ChangeFadeMenu(StartSceneState.Main);
+                }
+                else RegisterManager.Instance.BackSpace();
                 break;
             case StartSceneState.Ranking:
                 RankingManager.Instance.InfoReset();

@@ -23,6 +23,7 @@ public class RegisterManager : MonoBehaviour
     TextMeshProUGUI notifyText;
     [HideInInspector] public bool notifyFlag;
     [HideInInspector] public bool successFlag;
+    [HideInInspector] public bool returnFlag;
 
     int currentX;
     [HideInInspector] public Vector2 inputVector;
@@ -40,6 +41,7 @@ public class RegisterManager : MonoBehaviour
 
     void Update()
     {
+        Control();
         SelectImageControl();
     }
 
@@ -80,6 +82,12 @@ public class RegisterManager : MonoBehaviour
         
         // Textを初期化        
         InfoReset();
+    }
+
+    void Control()
+    {
+        if (string.IsNullOrEmpty(playerName)) returnFlag = true;        
+        else returnFlag = false;
     }
 
     void SelectImageControl()
@@ -184,13 +192,7 @@ public class RegisterManager : MonoBehaviour
         {
             if (selectVector.x == 0)
             {
-                if (!string.IsNullOrEmpty(playerName))
-                {
-                    playerName = playerName.Substring(0, playerName.Length - 1);
-                    nameTexts[limitNumber - 1].text = $"";
-                    limitNumber--;
-                    limitText.text = $"{limitNumber}/8";
-                }
+                BackSpace();
             }
             else if (selectVector.x == 1)
             {
@@ -203,6 +205,18 @@ public class RegisterManager : MonoBehaviour
             }
         }
     }
+
+    public void BackSpace()
+    {
+        if (!string.IsNullOrEmpty(playerName))
+        {
+            playerName = playerName.Substring(0, playerName.Length - 1);
+            nameTexts[limitNumber - 1].text = $"";
+            limitNumber--;
+            limitText.text = $"{limitNumber}/8";
+        }
+    }
+
     public void RegisterNotify()
     {
         StartCoroutine(RegisterNotifyCoroutine());
