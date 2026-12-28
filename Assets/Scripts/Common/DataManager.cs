@@ -57,7 +57,12 @@ public class DataManager : MonoBehaviour
             Destroy(gameObject);
             return;
         }
-        string folderPath = @"C:\tyoko15-pro\CMDRush";
+        string folderPath = null;
+        // Unityエディタ上で再生しているとき
+        if (Application.isEditor) folderPath = @"C:\tyoko15-pro\CMDRush";        
+        // ビルドされた実行ファイルで動かしているとき
+        else folderPath = Directory.GetParent(Application.dataPath).FullName;
+        
         filePath = Path.Combine(folderPath, "ranking_db.json");
         LoadDatabase();
     }
