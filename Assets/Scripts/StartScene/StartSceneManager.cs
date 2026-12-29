@@ -185,8 +185,12 @@ public class StartSceneManager : MonoBehaviour
                 Delay();
             }
             // 登録されたPlayerが2人より少ない場合
+<<<<<<< HEAD
             if (DataManager.Instance.db.players.Count < 2 && selectPlayNumber == 1) selectModeNumber = 1; 
 
+=======
+            if (DataManager.Instance.db.players.Count < 2 && selectPlayNumber == 1) selectModeNumber = 1;
+>>>>>>> main
         }
         if (!delayFlag && inputVector.y != 0)
         {
@@ -223,6 +227,10 @@ public class StartSceneManager : MonoBehaviour
         if (DataManager.Instance.db.players.Count == 0 ||
             (selectPlayNumber == 1 && DataManager.Instance.db.players.Count == 1)) selectModeNumber = 1;
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> main
         RectTransform modeRect = selectModeImage.GetComponent<RectTransform>();
         if (selectModeNumber == 0)
         {
@@ -615,6 +623,18 @@ public class StartSceneManager : MonoBehaviour
         if (state != StartSceneState.Kind && state != StartSceneState.Game) selectModeNumber = 0;
         if (state != StartSceneState.Kind && state != StartSceneState.Game) selectPlayNumber = 0;
         selectKindNumber = 0;
+    }
+
+    /// <summary>
+    /// ゲームを終了
+    /// </summary>
+    public void GemeEnd()
+    {
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;//ゲームプレイ終了
+#else
+    Application.Quit();//ゲームプレイ終了
+#endif
     }
 
     /// <summary>
