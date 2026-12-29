@@ -27,6 +27,8 @@ public class RankingManager : MonoBehaviour
     [HideInInspector] public Vector2 inputVector;
     bool delayFlag;
 
+    [HideInInspector] public bool displayFlag;
+
     void Awake()
     {
         Instance = this;
@@ -35,6 +37,7 @@ public class RankingManager : MonoBehaviour
     void Start()
     {
         db = DataManager.Instance.db;
+        if (db.details.Count == 0) displayFlag = true;
         Init();
         UpdateUI();
     }
@@ -43,6 +46,8 @@ public class RankingManager : MonoBehaviour
     {
         SelectImageControl();
         UpdateUI();
+
+        if (displayFlag && db.details.Count > 0) displayFlag = false;
     }
 
     /// <summary>
@@ -216,8 +221,11 @@ public class RankingManager : MonoBehaviour
     /// </summary>
     public void Enter()
     {
-        InfoReset();
-        StartSceneManager.Instance.ChangeFadeMenu(StartSceneState.Main);
+        if (selectDataNumber == 10)
+        {
+            InfoReset();
+            StartSceneManager.Instance.ChangeFadeMenu(StartSceneState.Main);
+        }        
     }
 
     /// <summary>

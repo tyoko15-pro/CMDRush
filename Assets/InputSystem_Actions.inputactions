@@ -52,6 +52,15 @@
                     "initialStateCheck": true
                 },
                 {
+                    "name": "GameEnd",
+                    "type": "Button",
+                    "id": "4cdad827-1683-46c3-9852-85d88f749900",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
                     "name": "RightButton",
                     "type": "Button",
                     "id": "a17a2900-e976-4192-b5a8-0ab92698451d",
@@ -757,6 +766,28 @@
                     "action": "StartSceneChangeGameMaster",
                     "isComposite": false,
                     "isPartOfComposite": true
+                },
+                {
+                    "name": "",
+                    "id": "550ea93c-b215-4925-9e35-7064f7743e00",
+                    "path": "<Keyboard>/escape",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "GameEnd",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "036a7549-bf88-4091-a375-e435a08c1f98",
+                    "path": "<Gamepad>/select",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Gamepad",
+                    "action": "GameEnd",
+                    "isComposite": false,
+                    "isPartOfComposite": false
                 }
             ]
         },

@@ -198,6 +198,22 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: 592738bd-bfac-4c08-81ce-beaaebe1fb26
     m_ActionName: 'Player/StartSceneChangeGameMaster[/Keyboard/w,/Keyboard/upArrow,/Keyboard/s,/Keyboard/downArrow,/Keyboard/a,/Keyboard/leftArrow,/Keyboard/d,/Keyboard/rightArrow,/DualSenseGamepadHID/buttonNorth,/XInputControllerWindows/buttonNorth,/DualSenseGamepadHID/dpad/up,/XInputControllerWindows/dpad/up,/DualSenseGamepadHID/buttonSouth,/XInputControllerWindows/buttonSouth,/DualSenseGamepadHID/dpad/down,/XInputControllerWindows/dpad/down,/DualSenseGamepadHID/buttonWest,/XInputControllerWindows/buttonWest,/DualSenseGamepadHID/dpad/left,/XInputControllerWindows/dpad/left,/DualSenseGamepadHID/buttonEast,/XInputControllerWindows/buttonEast,/DualSenseGamepadHID/dpad/right,/XInputControllerWindows/dpad/right]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 6211391212996082259}
+        m_TargetAssemblyTypeName: StartSceneInput, Assembly-CSharp
+        m_MethodName: InputGameEnd
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 4cdad827-1683-46c3-9852-85d88f749900
+    m_ActionName: 'Player/GameEnd[/Keyboard/escape,/DualSenseGamepadHID/select,/XInputControllerWindows/select]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Player
@@ -215,5 +231,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 40705f397bdee854e8edb3abff5c56b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StartSceneInput
-  playerNumber: 0
-  inputFlag: 0
+  controllerNumber: 0

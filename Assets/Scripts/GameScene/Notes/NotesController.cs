@@ -120,6 +120,7 @@ public class NotesController : MonoBehaviour
     void UpdateUI()
     {
         if (GameGeneral.Instance.gameMode == GameMode.Match) nameText.text = $"{DataManager.Instance.db.players[playerNumber].name}";
+        if (GameGeneral.Instance.gamePlay == GamePlay.OnePlay && controllerNumber == 1) nameText.gameObject.SetActive(false); 
         roundText.text = $"{round.ToString("00")}";
         scoreText.text = $"{score.ToString("000000")}";
         correctAnswerRateText.text = $"{correctAnswnerRate.ToString("00")} / {totalCorrectAnswner.ToString("00")}";

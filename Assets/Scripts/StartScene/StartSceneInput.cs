@@ -146,4 +146,9 @@ public class StartSceneInput : MonoBehaviour
 
         if (context.started) startSceneManager.ChangeGameMaster(i);
     }
+
+    public void InputGameEnd(InputAction.CallbackContext context)
+    {
+        if (context.started) StartSceneManager.Instance.GemeEnd();
+    }
 }
