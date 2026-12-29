@@ -71,6 +71,8 @@ public class RankingManager : MonoBehaviour
 
     void UpdateUI()
     {
+        if (displayFlag) return;
+
         List<DetailTable> sortedDetails = db.details.OrderByDescending(d => d.score).ToList();
         string unit = null;
         switch (selectRankNumber)
