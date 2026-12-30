@@ -16,7 +16,7 @@ public class Notes : MonoBehaviour
 {
     public NotesData data = new NotesData();
     public SpriteRenderer sr;
-    Rigidbody rb;
+    Rigidbody2D rb;
     float[] lanePosiX;
     public int currectNumber;
 
@@ -25,12 +25,7 @@ public class Notes : MonoBehaviour
     void Start()
     {
         sr = transform.GetChild(0).GetComponent<SpriteRenderer>();
-        rb = GetComponent<Rigidbody>();
-    }
-
-    void Update()
-    {
-        
+        rb = GetComponent<Rigidbody2D>();
     }
 
     // 生成アニメーション
@@ -105,7 +100,8 @@ public class Notes : MonoBehaviour
             yield return null;
         }
         transform.localScale = new Vector3(2f, 2f, 2f);
-        Destroy(gameObject);
+        NotesPool.Instance.ReturnNotes(gameObject);
+        //Destroy(gameObject);
         // 終了
     }
 
@@ -113,9 +109,10 @@ public class Notes : MonoBehaviour
     public void IncorrectAnimation()
     {
         float x = Random.Range(-0.5f, 0.5f);
-        rb.AddForce(x, 4f, 0f, ForceMode.Impulse);
-        rb.useGravity = true;
-        Destroy(gameObject, 2f);
+        rb.AddForce(new Vector2(x, 4f), ForceMode2D.Impulse);
+        rb.gravityScale = 1f;
+        NotesPool.Instance.ReturnNotes(gameObject, 2f);
+        //Destroy(gameObject, 2f);
     }
 
     // チャンスアニメーション

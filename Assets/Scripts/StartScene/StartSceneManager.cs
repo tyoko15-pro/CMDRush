@@ -56,6 +56,9 @@ public class StartSceneManager : MonoBehaviour
     [HideInInspector] List<NotesType> changeCMDList = new List<NotesType>();    // 乗っ取りコマンド
     bool gameMasterInputFlag;                           // 入力許可
 
+    /* バージョン管理 */
+    TextMeshProUGUI versionText;
+
     /* 入力 */
     public Vector2 inputVector;                         // 入力
     bool delayFlag;                                     // 入力遅延
@@ -115,11 +118,14 @@ public class StartSceneManager : MonoBehaviour
         kindMenu = gameMenu.transform.GetChild(4).gameObject;
         selectKindImage = kindMenu.transform.GetChild(kindMenu.transform.childCount -1).GetComponent<Image>();
         gameMasterText = ui.transform.GetChild(5).GetComponent<TextMeshProUGUI>();
+        versionText = ui.transform.GetChild(6).GetComponent<TextMeshProUGUI>();
 
         // 初期化
         selectPlayerNumbers[0] = 0;
         selectPlayerNumbers[1] = 1;
         gameMasterText.text = $"Game Master : 1P";
+        versionText.text = $"Ver {Application.version}";
+
     }
 
     /// <summary>

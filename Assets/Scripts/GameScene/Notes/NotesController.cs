@@ -363,7 +363,8 @@ public class NotesController : MonoBehaviour
     {
         if (i != 5)
         {
-            GameObject n = Instantiate(notesPrefab, new Vector2(lanePosiX[0], 0f), Quaternion.identity);
+            GameObject n = NotesPool.Instance.GetNotes(new Vector2(lanePosiX[0], 0f), Quaternion.identity);
+            //GameObject n = Instantiate(notesPrefab, new Vector2(lanePosiX[0], 0f), Quaternion.identity);
             NotesData d = new NotesData();
             d.number = 0;
             d.type = (NotesType)i;
